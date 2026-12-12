@@ -1,29 +1,20 @@
-export interface PreviewController { preview(): Promise<void>; }
+import type { AppState } from '../core/AppState';
 
-export function bindControls(scene: PreviewController): () => void {
+export function bindControls(state: AppState, onPreview: () => void): () => void {
   const button = document.querySelector<HTMLButtonElement>('#preview');
   const status = document.querySelector<HTMLElement>('#status');
   if (!button || !status) throw new Error('Missing controls');
-  let active = true;
-  button.disabled = false;
-  status.textContent = 'READY';
-  const click = async () => {
-    if (!active || button.disabled) return;
-    button.disabled = true;
-    status.textContent = 'PREVIEWING';
-    try {
-      await scene.preview();
-      if (active) status.textContent = 'READY';
-    } catch (error) {
-      console.error(error);
-      if (active) status.textContent = 'PREVIEW ERROR';
-    } finally {
-      if (active) button.disabled = false;
-    }
-  };
+  const unsubscribe = state.subscribe(snapshot => {
+    button.disabled = snapshot.phase !== 'ready';
+    status.textContent = ({
+      idle: 'INITIALIZING', initializing: 'INITIALIZING', loading: 'LOADING',
+      ready: 'READY', previewing: 'PREVIEWING', failed: 'UNAVAILABLE', disposed: 'CLOSED',
+    })[snapshot.phase];
+  });
+  const click = () => { if (state.snapshot.phase === 'ready') onPreview(); };
   button.addEventListener('click', click);
   return () => {
-    active = false;
+    unsubscribe();
     button.removeEventListener('click', click);
     button.disabled = true;
   };

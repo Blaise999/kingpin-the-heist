@@ -38,3 +38,9 @@ v0.1.2 implementation proceeds following the successful CI build; lockfile and b
 - Rotate during preview; resize desktop window; change DPR; hide/restore tab; retry after renderer failure.
 - Check iOS Safari safe areas and Android Chrome touch behavior on physical devices.
 - Unit tests validate geometric fit and pixel budget for representative host sizes, not actual browser rendering. No release or deployment.
+
+## v0.1.5 state management
+- v0.1.4 CI run 49012880863 passed, including viewport unit tests and production build.
+- State transition tests added for ordered boot, duplicate preview rejection, retry, stale events, monotonic progress, terminal disposal, subscription cleanup and preview recovery.
+- v0.1.5 CI pending; browser smoke tests and lockfile commit remain outstanding.
+- Runtime: verify loader, retry, control state and disposal on phone and desktop, including failed asset load and navigation during preview. No deployment.

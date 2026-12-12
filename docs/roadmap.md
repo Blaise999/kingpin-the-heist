@@ -19,7 +19,8 @@ No production deployment until v1.0.0.
 - v0.1.1: CI installation, TypeScript, production build and audit passed; lockfile commit and browser smoke test pending.
 - v0.1.2: lifecycle implementation committed; CI passed (49011242181); runtime regression checks pending.
 - v0.1.3: asset bundle loading, progress, retry, fallback and shared texture lifecycle implemented; CI passed (49011574730); runtime verification pending.
-- v0.1.4: responsive layout, dynamic renderer, DPR limits, visibility lifecycle and geometry tests implemented; CI/browser verification pending.
-- v0.1.5: not started.
+- v0.1.4: responsive layout, dynamic renderer, DPR limits, visibility lifecycle and geometry tests implemented; CI passed (49012880863); browser verification pending.
+- v0.1.5: centralized lifecycle state, subscriber-driven controls/loading, retry and transition tests implemented; CI/runtime verification pending.
+- Phase 1 implementation complete; validation debt remains. Next: v0.2.0 reel visual component refinement.
 
 The project is a non-monetary visual demonstration with authored preview sequences and no wagering, deposits, prizes or real-money integration.
