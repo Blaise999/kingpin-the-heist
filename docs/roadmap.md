@@ -1,0 +1,22 @@
+# KINGPIN release roadmap
+
+No production deployment until v1.0.0.
+
+| Phase | Versions | Scope |
+| --- | --- | --- |
+| 1 | 0.1.0–0.1.5 | Skeleton; dependency/build validation; renderer/scene lifecycle; asset loading; responsive viewport; app state |
+| 2 | 0.2.0–0.2.6 | Reel visual components; continuous masked animation; acceleration/deceleration; symbol lifecycle; scripted demo sequences; controls; mock display API |
+| 3 | 0.3.0–0.3.7 | Visual identity; logo; vault; symbols; two characters; interface assets; texture optimization |
+| 4 | 0.4.0–0.4.6 | Desktop; portrait; landscape; intro/loading; settings; character integration; accessibility |
+| 5 | 0.5.0–0.5.7 | GSAP; reel motion; symbol animations; particles; Spine; vault opening; transitions; optimization |
+| 6 | 0.6.0–0.6.5 | Howler; soundtrack; reel sounds; UI sounds; synchronization; volume/mobile |
+| 7 | 0.7.0–0.7.7 | Component tests; browser tests; mobile tests; low-end performance; GPU/memory; compression; recovery; code review |
+| 8 | 0.8.0–0.8.6 | Docs; diagrams; component docs; benchmarks; screenshots; showreel; case study |
+| 9 | 0.9.0–1.0.0 | Feature freeze; regression; polish; production validation; finished release |
+
+## Current checkpoint
+- v0.1.0: scaffold committed, untested.
+- v0.1.1: dependency baseline and validation workflow prepared; build gate pending.
+- v0.1.2: not started.
+
+The project is a non-monetary visual demonstration with authored preview sequences and no wagering, deposits, prizes or real-money integration.
