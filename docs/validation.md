@@ -20,3 +20,13 @@ v0.1.2 implementation proceeds following the successful CI build; lockfile and b
 - Non-bfcache navigation releases renderer; bfcache navigation preserves it.
 - Scene replacement disposes old scene before mounting another.
 
+
+## v0.1.3 asset loading regression checks (pending)
+- Prior v0.1.2 CI run 49011242181 completed successfully.
+- Cold load shows progress, then enables preview with texture-backed emblem.
+- Missing optional SVG uses vector fallback and preview remains available.
+- Required load or renderer failure shows retry; retry must not duplicate canvas or event handlers.
+- Dispose during asset load; stale request must release its lease on settlement.
+- Verify multiple leases for one URL and release/reacquire ordering during hot reload.
+- Verify asset URLs with a non-root Vite base path.
+- v0.1.3 CI and browser checks pending. Lockfile still not committed.

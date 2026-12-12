@@ -1,4 +1,4 @@
-import { Container, Graphics, type Ticker } from 'pixi.js';
+import { Container, Graphics, type Ticker, type Texture } from 'pixi.js';
 import { VIEW } from '../core/config';
 import type { Scene } from '../core/SceneManager';
 import { ReelView, CELL_W, CELL_H, GAP } from '../reels/ReelView';
@@ -12,13 +12,13 @@ export class VaultScene implements Scene {
   private sequence = 0;
   private finishPreview: (() => void) | null = null;
 
-  constructor(private readonly ticker: Ticker) {
+  constructor(private readonly ticker: Ticker, emblem?: Texture) {
     const width = COLS * (CELL_W + GAP) - GAP;
     const height = ROWS * (CELL_H + GAP) - GAP;
     this.root.position.set((VIEW.width - width) / 2, (VIEW.height - height) / 2);
     this.root.addChild(new Graphics().roundRect(-14,-14,width+28,height+28,18).fill(0x181215).stroke({color:0xb8965c,width:2}));
     for (let col = 0; col < COLS; col++) {
-      const reel = new ReelView();
+      const reel = new ReelView(emblem);
       reel.x = col * (CELL_W + GAP);
       this.root.addChild(reel);
       this.reels.push(reel);

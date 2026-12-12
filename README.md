@@ -17,6 +17,7 @@ Cloudflare Pages: build command `npm run build`, output directory `dist`.
 
 ## Architecture
 
+- `src/assets`: asset manifest, named bundles and reference-counted texture leases
 - `src/core`: renderer setup and responsive layout
 - `src/scenes`: scene composition
 - `src/reels`: visual reel components
@@ -26,7 +27,7 @@ Cloudflare Pages: build command `npm run build`, output directory `dist`.
 
 ## Milestone 01
 
-Renderer, responsive 5×4 reel layout and deterministic animation preview. Artwork, sound, final art direction and browser/device testing are subsequent milestones. No gambling mathematics or payment functionality is included.
+Renderer, responsive 5×4 reel layout and deterministic animation preview. A loading screen, retry flow and optional texture fallback are implemented. Artwork, sound, final art direction and browser/device testing are subsequent milestones. No gambling mathematics or payment functionality is included.
 
 
 ## Build verification
