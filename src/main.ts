@@ -1,4 +1,5 @@
 import './style.css';
+import { ViewportController } from './core/ViewportController';
 import { Engine } from './core/Engine';
 import { VaultScene } from './scenes/VaultScene';
 import { bindControls } from './ui/controls';
@@ -6,6 +7,7 @@ import { LoadingView } from './ui/loading';
 import { AssetBundle } from './assets/AssetLoader';
 
 let engine: Engine | null = null;
+let viewport: ViewportController | null = null;
 let bundle: AssetBundle | null = null;
 let unbind: (() => void) | null = null;
 let controller: AbortController | null = null;
@@ -17,6 +19,8 @@ function teardown(): void {
   controller = null;
   unbind?.();
   unbind = null;
+  viewport?.dispose();
+  viewport = null;
   const current = engine;
   const assets = bundle;
   engine = null;
@@ -49,7 +53,8 @@ async function boot(): Promise<void> {
     const scene = new VaultScene(next.app.ticker, assets.get('emblem'));
     next.scenes.mount(scene);
     unbind = bindControls(scene);
-    next.start();
+    viewport = new ViewportController(host, next.app);
+    viewport.start();
     loading.ready();
   } catch (error) {
     if (!active()) return;

@@ -29,4 +29,12 @@ v0.1.2 implementation proceeds following the successful CI build; lockfile and b
 - Dispose during asset load; stale request must release its lease on settlement.
 - Verify multiple leases for one URL and release/reacquire ordering during hot reload.
 - Verify asset URLs with a non-root Vite base path.
-- v0.1.3 CI and browser checks pending. Lockfile still not committed.
+- v0.1.3 CI run 49011574730 passed; browser checks pending. Lockfile still not committed.
+
+## v0.1.4 responsive regression checks (pending)
+- Run viewport unit tests and build in CI.
+- Check 320×568, 390×844, 430×932 portrait; 667×375 and 844×390 landscape; 768×1024 tablet; 1366×768 and 1920×1080 desktop.
+- Ensure no horizontal overflow, controls reachable, loader usable, reel symbols remain legible, canvas never clipped or distorted.
+- Rotate during preview; resize desktop window; change DPR; hide/restore tab; retry after renderer failure.
+- Check iOS Safari safe areas and Android Chrome touch behavior on physical devices.
+- Unit tests validate geometric fit and pixel budget for representative host sizes, not actual browser rendering. No release or deployment.

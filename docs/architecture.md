@@ -1,6 +1,6 @@
-# Technical design — 0.1.3
+# Technical design — 0.1.4
 
-The DOM shell owns accessible controls and status. PixiJS owns a fixed 1000 × 760 scene scaled by CSS.
+The DOM shell owns accessible controls and status. PixiJS owns a fixed 1000 × 760 logical scene rendered into a dynamically sized canvas with aspect-preserving stage transforms.
 
 ## Ownership
 - Engine: application, private ticker, start/stop and destruction.
@@ -11,6 +11,9 @@ The DOM shell owns accessible controls and status. PixiJS owns a fixed 1000 × 7
 - config: shared logical dimensions and renderer resolution cap.
 
 ## Asset lifetime
-The named vault bundle acquires textures via PixiJS Assets. A shared per-URL pool serializes acquire/release operations and reference-counts leases across hot reload. Scenes destroy their own display objects without destroying shared sprite textures. Bootstrap tears down the renderer before releasing bundle leases. A stale or aborted load releases its own leases when the underlying Pixi request settles. Optional texture failure uses procedural graphics; required failures display retry UI. Progress is based on completed manifest entries, not network bytes. The current bundle contains one placeholder SVG. GPU context-loss recovery, atlas and audio support remain future milestones. Dedicated portrait layout and context-loss recovery remain future milestones. No wagering, deposits, prizes or real-money functionality.
+The named vault bundle acquires textures via PixiJS Assets. A shared per-URL pool serializes acquire/release operations and reference-counts leases across hot reload. Scenes destroy their own display objects without destroying shared sprite textures. Bootstrap tears down the renderer before releasing bundle leases. A stale or aborted load releases its own leases when the underlying Pixi request settles. Optional texture failure uses procedural graphics; required failures display retry UI. Progress is based on completed manifest entries, not network bytes. The current bundle contains one placeholder SVG. GPU context-loss recovery, atlas and audio support remain future milestones. Final artwork-specific compositions and context-loss recovery remain future milestones. No wagering, deposits, prizes or real-money functionality.
 
-Next: responsive viewport and device management.
+## Responsive rendering
+The CSS shell uses a stacked phone/tablet composition, desktop side-by-side composition, and compact landscape layout. Safe-area padding respects display cutouts without disabling browser zoom. ViewportController observes its actual host, batches changes to animation frames, tracks pixel-density changes, and updates renderer size and stage transforms. Resolution is limited to 2x and a target 2.5 million backbuffer pixels (0.5x minimum). Hidden documents stop the ticker; previews retain wall-clock timing and settle on return. Cleanup removes observers and events before the renderer is destroyed. Touch/keyboard controls remain native HTML buttons. Final art-specific portrait composition and physical-device QA are later milestones.
+
+Next: application state management.

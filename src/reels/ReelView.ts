@@ -20,7 +20,7 @@ export class ReelView extends Container {
         emblem.width=72; emblem.height=72;
         fallback.destroy();
       }
-      const label=new Text({text:'',style:{fontFamily:'Georgia',fontSize:22,fill:0xe2c694,letterSpacing:2}});
+      const label=new Text({text:'',style:{fontFamily:'Georgia',fontSize:30,fill:0xe2c694,letterSpacing:1}});
       label.anchor.set(.5);label.position.set(CELL_W/2,121);
       tile.addChild(plate,emblem,label);strip.addChild(tile);
       this.labels.push(label);this.tiles.push(tile);
