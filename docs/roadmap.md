@@ -16,7 +16,8 @@ No production deployment until v1.0.0.
 
 ## Current checkpoint
 - v0.1.0: scaffold committed, untested.
-- v0.1.1: dependency baseline and validation workflow prepared; build gate pending.
-- v0.1.2: not started.
+- v0.1.1: CI installation, TypeScript, production build and audit passed; lockfile commit and browser smoke test pending.
+- v0.1.2: lifecycle implementation committed; new CI and runtime regression checks pending.
+- v0.1.3: not started.
 
 The project is a non-monetary visual demonstration with authored preview sequences and no wagering, deposits, prizes or real-money integration.
