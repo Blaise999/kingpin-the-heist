@@ -45,7 +45,7 @@ function drawIcon(g: Graphics, id: SymbolId): void {
 export class SymbolTile extends Container {
   private readonly icon = new Graphics();
   private readonly emblem: Sprite | null;
-  private readonly label: Text;
+  private readonly caption: Text;
   private symbol: SymbolId | null = null;
   constructor(texture?: Texture) {
     super();
@@ -57,11 +57,11 @@ export class SymbolTile extends Container {
       this.emblem.anchor.set(.5); this.emblem.position.set(CELL_W/2,62);
       this.emblem.width=76; this.emblem.height=76; this.emblem.visible=false;
     }
-    this.label = new Text({text:'',style:{fontFamily:'Arial',fontWeight:'700',fontSize:30,fill:GOLD,letterSpacing:1}});
-    this.label.anchor.set(.5); this.label.position.set(CELL_W/2,122);
+    this.caption = new Text({text:'',style:{fontFamily:'Arial',fontWeight:'700',fontSize:30,fill:GOLD,letterSpacing:1}});
+    this.caption.anchor.set(.5); this.caption.position.set(CELL_W/2,122);
     this.addChild(plate,this.icon);
     if (this.emblem) this.addChild(this.emblem);
-    this.addChild(this.label);
+    this.addChild(this.caption);
   }
   setSymbol(id: SymbolId): void {
     if (this.symbol === id) return;
@@ -70,9 +70,9 @@ export class SymbolTile extends Container {
     this.icon.visible = !useTexture;
     if (this.emblem) this.emblem.visible = useTexture;
     if (!useTexture) drawIcon(this.icon,id);
-    this.label.text=id;
-    this.label.scale.set(1);
-    const width=this.label.width;
-    if (width > CELL_W-20) this.label.scale.set((CELL_W-20)/width);
+    this.caption.text=id;
+    this.caption.scale.set(1);
+    const width=this.caption.width;
+    if (width > CELL_W-20) this.caption.scale.set((CELL_W-20)/width);
   }
 }

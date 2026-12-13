@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {makeStrip,sampleStrip} from '../src/reels/stripMotion.ts';
+const start=['GOLD','KEY','GEM','ACE'],bridge=['WATCH','CROWN'],end=['VAULT','SEAL','MASK','CASE'];
+const plan=makeStrip(start,bridge,end);
+test('initial frame and buffer',()=>{const f=sampleStrip(plan,0);assert.deepEqual(f.symbols,[...start,bridge[0]]);assert.equal(f.fraction,0);assert.equal(f.complete,false);});
+test('adjacent windows overlap',()=>{for(let i=0;i<plan.steps-1;i++){const a=sampleStrip(plan,(i+.5)/plan.steps),b=sampleStrip(plan,(i+1.5)/plan.steps);assert.deepEqual(a.symbols.slice(1),b.symbols.slice(0,-1));}});
+test('continuous fractional movement',()=>{const a=sampleStrip(plan,.25/plan.steps),b=sampleStrip(plan,.75/plan.steps);assert.equal(a.fraction,.25);assert.equal(b.fraction,.75);assert.deepEqual(a.symbols,b.symbols);});
+test('exact final frame',()=>{const f=sampleStrip(plan,1);assert.deepEqual(f.symbols,end);assert.equal(f.fraction,0);assert.equal(f.complete,true);});
+test('progress clamps',()=>{assert.deepEqual(sampleStrip(plan,-1),sampleStrip(plan,0));assert.deepEqual(sampleStrip(plan,5),sampleStrip(plan,1));});
+test('invalid input rejects',()=>{for(const x of [NaN,Infinity,-Infinity])assert.throws(()=>sampleStrip(plan,x));assert.throws(()=>makeStrip([],[],[]));assert.throws(()=>makeStrip(start,[],['ACE']));});
+test('plan copies inputs',()=>{const s=[...start],e=[...end],p=makeStrip(s,bridge,e);s[0]='MASK';e[0]='ACE';assert.equal(sampleStrip(p,0).symbols[0],start[0]);assert.deepEqual(sampleStrip(p,1).symbols,end);assert.ok(Object.isFrozen(p.symbols));});
+test('empty bridge supported',()=>{const p=makeStrip(start,[],end);assert.equal(p.steps,start.length);assert.deepEqual(sampleStrip(p,1).symbols,end);});

@@ -1,4 +1,4 @@
-# Technical design — 0.2.0
+# Technical design — 0.2.1
 
 The DOM shell owns accessible controls and status. PixiJS owns a fixed 1000 × 760 logical scene rendered into a dynamically sized canvas with aspect-preserving stage transforms.
 
@@ -20,6 +20,9 @@ The CSS shell uses a stacked phone/tablet composition, desktop side-by-side comp
 AppState is the authoritative lifecycle store. Explicit transitions cover idle, initializing, loading, ready, previewing, failed and disposed. Each initialization attempt has an ID; callbacks from a prior attempt are rejected. Progress is monotonic, previews are mutually exclusive, and disposal is terminal. The DOM controls and loader subscribe to immutable snapshots rather than maintaining separate busy flags. Bootstrap owns resource acquisition and release; state remains independent of PixiJS so transitions are unit-testable. Failed previews or initialization permit a fresh retry. Existing responsive layout and visual-only authored sequences are preserved.
 
 ## Visual grid
-ReelGrid owns five masked ReelViews, the frame, column wells and validated display updates. ReelView owns four reusable SymbolTiles and moves one strip container rather than repositioning each tile. SymbolTile updates its graphic and label only when the symbol ID changes; it provides ten distinct original vector placeholders and uses the optional loaded seal emblem when available. Display geometry and authored fixture validation are pure modules with unit coverage. Shared textures remain bundle-owned. The existing non-monetary preview behavior, reduced motion and responsive layout are retained. Continuous strip motion and final artwork are not implemented at this checkpoint.
+ReelGrid owns five masked ReelViews, the frame, column wells and validated display updates. ReelView owns five reusable SymbolTiles (four visible rows plus one buffer) and moves one strip container rather than repositioning each tile. SymbolTile updates its graphic and label only when the symbol ID changes; it provides ten distinct original vector placeholders and uses the optional loaded seal emblem when available. Display geometry and authored fixture validation are pure modules with unit coverage. Shared textures remain bundle-owned. The existing non-monetary preview behavior, reduced motion and responsive layout are retained. Final artwork remains pending.
 
-Next: v0.2.1 continuous masked visual strip motion.
+## Continuous visual motion
+Each column samples a finite authored strip from the previous frame through decorative intermediate symbols to the destination frame. Overlapping windows and one masked buffer tile support continuous motion. The final frame is exact. Linear elapsed-time motion, staggered completion and reduced-motion support are implemented; the ticker skips completed columns and is removed on completion or disposal. No wagers or rewards.
+
+Next: v0.2.2 visual acceleration/deceleration.

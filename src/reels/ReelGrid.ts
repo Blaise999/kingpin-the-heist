@@ -1,7 +1,8 @@
 import { Container, Graphics, type Texture } from 'pixi.js';
-import { COLS, ROWS, assertColumn, assertFrame, type DisplayFrame, type SymbolId } from '../services/fixtures';
+import { COLS, ROWS, assertFrame, type DisplayFrame } from '../services/fixtures';
 import { CELL_W, CELL_H, GAP, gridExtent } from './geometry';
 import { ReelView } from './ReelView';
+import type { StripSample } from './stripMotion';
 
 export class ReelGrid extends Container {
   readonly gridWidth=gridExtent(COLS,CELL_W);
@@ -21,14 +22,11 @@ export class ReelGrid extends Container {
   }
   setFrame(frame: DisplayFrame): void {
     assertFrame(frame);
-    this.columns.forEach((view,index)=>{view.setOffset(0);view.setSymbols(frame[index]!);});
+    this.columns.forEach((view,index)=>{view.setSymbols(frame[index]!);});
   }
-  setColumn(index:number, symbols: readonly SymbolId[], offset=0): void {
+  showColumn(index:number,sample:StripSample):void {
     const view=this.columns[index];
-    if(!Number.isInteger(index)||!view) throw new Error('Invalid visual column index');
-    assertColumn(symbols);
-    if(!Number.isFinite(offset)) throw new Error('Invalid visual offset');
-    view.setSymbols(symbols);
-    view.setOffset(offset);
+    if(!Number.isInteger(index)||!view)throw new Error('Invalid visual column index');
+    view.showSample(sample);
   }
 }

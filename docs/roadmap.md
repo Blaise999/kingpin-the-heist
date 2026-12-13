@@ -29,5 +29,6 @@ The project is a non-monetary visual demonstration with authored preview sequenc
 Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfirmed; no deployment. Feature development resumes on the verified source baseline only.
 
 ## Phase 2 checkpoint
-- v0.2.0: reusable five-column visual grid, twenty tiles, ten distinct vector placeholder symbols and fixture validation tests implemented; CI/runtime checks pending.
-- v0.2.1: next — continuous masked visual strip motion.
+- v0.2.0: reusable five-column visual grid, twenty tiles, ten distinct vector placeholder symbols and fixture validation tests implemented; CI failed on PixiJS property collision; corrected in v0.2.1, verification pending.
+- v0.2.1: buffered continuous visual strip, pure sampler, tests and compatibility fix committed; CI/runtime verification pending.
+- v0.2.2: next — visual acceleration/deceleration.

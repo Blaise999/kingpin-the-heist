@@ -53,3 +53,7 @@ Unexpected executable additions were observed at the branch head and the corresp
 - Added eight tests for fixture validity, geometry and deterministic display data. New CI pending.
 - Browser checks: 20 tiles visible; each icon distinct; optional emblem fallback; no clipped labels; repeat preview; reduced motion; resize during preview; correct resource cleanup.
 - Historical suspicious code remains in Git history; owner-side credential/device review is not confirmed. Do not run old revisions or deploy until reviewed. Lockfile and physical browser tests remain outstanding.
+
+## v0.2.1 continuous visual motion
+- v0.2.0 CI 49074724929 failed because SymbolTile.label collided with PixiJS Container.label. Renamed private field to caption; new CI pending.
+- Eight strip-motion tests added. Browser checks pending: continuous movement, exact final frame, repeated preview, resizing/orientation, reduced motion and cleanup. Lockfile and owner-side security review outstanding. No deployment.
