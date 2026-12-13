@@ -9,6 +9,7 @@ export class VaultScene implements Scene {
  private readonly grid:ReelGrid;
  private readonly player=new ShowcasePlayer();
  private disposed=false;
+ private request:AbortController|null=null;
  private cancelPreview:(()=>void)|null=null;
  private finishImmediately:(()=>void)|null=null;
 
@@ -19,18 +20,23 @@ export class VaultScene implements Scene {
  }
 
  async preview():Promise<void>{
-  if(this.disposed||this.cancelPreview)return;
-  const plan=this.player.begin();
+  if(this.disposed||this.request||this.cancelPreview)return;
+  const request=new AbortController();
+  this.request=request;
+  let plan:ChapterPlan|undefined;
   try{
+   plan=await this.player.begin(request.signal);
+   if(this.disposed||request.signal.aborted){this.player.cancel(plan);return;}
    if(this.reducedMotion()){
     this.grid.setFrame(plan.chapter.frame);this.player.complete(plan);return;
    }
    await this.present(plan);
   }catch(error){
-   this.player.cancel(plan);
-   if(!this.disposed)this.grid.setFrame(this.player.frame);
+   if(plan)this.player.cancel(plan);
+   if(this.disposed||request.signal.aborted)return;
+   this.grid.setFrame(this.player.frame);
    throw error;
-  }
+  }finally{if(this.request===request)this.request=null;}
  }
 
  private present(plan:ChapterPlan):Promise<void>{
@@ -65,6 +71,6 @@ export class VaultScene implements Scene {
 
  dispose():void{
   if(this.disposed)return;this.disposed=true;
-  this.cancelPreview?.();this.root.destroy({children:true});
+  this.request?.abort();this.cancelPreview?.();this.root.destroy({children:true});
  }
 }

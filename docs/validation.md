@@ -79,3 +79,8 @@ Unexpected executable additions were observed at the branch head and the corresp
 - Added eight preference tests covering defaults, validation, OS override, storage failure, persistence and reset/subscriptions.
 - New CI and browser checks pending: keyboard focus, touch target layout, settings disclosure, OS preference changes and mid-presentation reduced motion, storage denial, fullscreen enter/exit and unsupported devices. Audio preference is stored only; audio playback is not implemented.
 - Browser/physical-device tests, lockfile and owner security review remain outstanding. No deployment.
+
+## v0.2.6 service layer
+- v0.2.4 CI run 49075614231 passed. v0.2.5 CI run 49075768128 failed because src/ui/controls.ts was omitted from its commit tree. Restored the exact previous control implementation.
+- Added ten tests covering typed payloads, immutability, invalid data, cancellation, failures, exclusive requests, cursor integrity and final alignment. New CI pending.
+- Runtime checks: disposal during request, retry, preferences, fullscreen, reduced motion, mobile and desktop rendering. Lockfile and owner-side security review remain open. No deployment.

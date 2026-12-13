@@ -1,9 +1,9 @@
-import type { DisplayFrame } from '../services/fixtures';
-import { chapterAt,OPENING_FRAME,type ShowcaseChapter } from '../services/showcase';
-import type { StripPlan,StripSample } from '../reels/stripMotion';
-import { makeStrip,sampleStrip } from '../reels/stripMotion';
-import { durationForCells,motionProgress } from '../reels/motionProfile';
-import { MOVING_POSE,REST_POSE,SETTLE_MS,settlePose,type SymbolPose } from '../reels/symbolPose';
+import type { DisplayFrame } from '../services/fixtures.ts';
+import { OPENING_FRAME,type ShowcaseChapter } from '../services/showcase.ts';
+import { createShowcaseApi,type ShowcaseSource } from '../services/showcaseApi.ts';
+import { makeStrip,sampleStrip,type StripPlan,type StripSample } from '../reels/stripMotion.ts';
+import { durationForCells,motionProgress } from '../reels/motionProfile.ts';
+import { MOVING_POSE,REST_POSE,SETTLE_MS,settlePose,type SymbolPose } from '../reels/symbolPose.ts';
 
 export type ColumnPresentation=Readonly<{sample:StripSample;pose:SymbolPose;done:boolean}>;
 export type ChapterPlan=Readonly<{chapter:ShowcaseChapter;strips:readonly StripPlan[];durations:readonly number[];totalMs:number}>;
@@ -22,16 +22,23 @@ export function columnAt(plan:ChapterPlan,column:number,elapsedMs:number):Column
  return {sample,pose,done:sample.complete&&pose===REST_POSE};
 }
 
-// Cursor commits only after presentation completes; cancellation never skips a chapter.
 export class ShowcasePlayer {
  private index=0;
  private displayed:DisplayFrame=OPENING_FRAME;
  private active:ChapterPlan|null=null;
+ private pending=false;
+ private readonly source:ShowcaseSource;
+ constructor(source:ShowcaseSource=createShowcaseApi()){this.source=source;}
  get frame():DisplayFrame{return this.displayed;}
- begin():ChapterPlan {
-  if(this.active)throw new Error('A chapter is already active');
-  const plan=planChapter(this.displayed,chapterAt(this.index));
-  this.active=plan;return plan;
+ async begin(signal:AbortSignal):Promise<ChapterPlan> {
+  if(this.active||this.pending)throw new Error('A chapter is already active');
+  this.pending=true;
+  try{
+   const chapter=await this.source.getChapter(this.index,signal);
+   signal.throwIfAborted();
+   const plan=planChapter(this.displayed,chapter);
+   this.active=plan;return plan;
+  }finally{this.pending=false;}
  }
  complete(plan:ChapterPlan):boolean {
   if(this.active!==plan)return false;
