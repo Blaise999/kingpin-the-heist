@@ -94,3 +94,8 @@ Unexpected executable additions were observed at the branch head and the corresp
 - v0.3.0 CI run 49076227470 completed successfully.
 - Added four asset integration tests for path count, no external resources, shared initial and references. Latest CI pending.
 - Verify small-size legibility, wordmark aspect ratio, loader layout, seal texture fallback, favicon behavior and base-path routing in browsers. Trademark clearance, lockfile, device QA and owner security review remain outstanding. No deployment.
+
+## v0.3.2 environment
+- v0.3.1 CI run 49076465510 passed.
+- Four new structural tests cover master dimensions, local SVG dependencies, source size, responsive references and layer separation. New CI pending.
+- Verify portrait and landscape framing, image failure fallback, actual text contrast, fullscreen behavior, scrolling and device performance. No browser rendering or photorealism verification performed. Lockfile and owner security review remain outstanding. No deployment.

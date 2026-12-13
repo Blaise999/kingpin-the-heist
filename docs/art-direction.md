@@ -1,4 +1,4 @@
-# KINGPIN: The Heist — Art direction v0.3.1
+# KINGPIN: The Heist — Art direction v0.3.2
 
 ## Creative concept
 A luxury crime-thriller editorial showcase: private vault, midnight burgundy, blackened steel, aged brass, champagne highlights. Restrained rather than neon. Objects are photographed like artifacts in a premium watch advertisement. Original identity; no copied studio logos, characters or licensed brand marks.
@@ -19,7 +19,7 @@ Desktop: left editorial title, right framed 5 × 4 art display. Phone portrait: 
 | Asset | Target master | Delivery / treatment |
 | --- | --- | --- |
 | Wordmark | vector SVG | scalable, transparent, no external fonts embedded |
-| Vault environment | 2560 × 1440 landscape; 1440 × 2560 portrait composition | compressed WebP, separate foreground if needed |
+| Vault environment | 2560 × 1440 landscape; 1440 × 2560 portrait composition | original SVG compositions now; raster refinement if needed after visual review |
 | Ten decorative symbols | 768 × 768 each | consistent three-quarter camera, centered silhouette, alpha background, no text or logos |
 | Two characters | 1536 × 2048 portrait each | transparent cutout, separate source if rigging is needed |
 | Frame/UI | vector and layered textures | scalable borders, CSS/SVG for simple elements |
@@ -31,3 +31,6 @@ Readable captions and controls, contrast targets on solid surfaces, no horizonta
 
 ## Wordmark use
 Keep the supplied aspect ratio; do not stretch, add a gradient, or outline the glyphs. Use at least 10 units of clear space at the 462 × 120 master scale. At very small sizes use the derived K initial. The assets are original path geometry but have not undergone trademark clearance. Browser QA and visual review remain open.
+
+## Environment implementation
+The Midnight Vault is a stylized architectural illustration rather than photorealistic 3D. Blackened steel and restrained brass rings form the vault silhouette, with recessed panels, floor perspective and warm/burgundy pools of light. The 16:9 composition places the door off-center to reserve negative space for the editorial title. The 9:16 composition is separately drawn with a higher centered door. Both are responsive decorative layers with contrast scrims. No image generation or external photography was used; the decision to use editable SVG source instead of the planned WebP is provisional pending visual QA. No final character or symbol artwork is included.
