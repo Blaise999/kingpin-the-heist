@@ -73,3 +73,9 @@ Unexpected executable additions were observed at the branch head and the corresp
 - Added six pure storyboard tests: frame validity, chapter uniqueness, sequence order, input validation, immutability and symbol coverage. CI for the new revision is pending.
 - Player orchestration is not yet covered by browser integration tests. Verify three repeated chapter changes, wraparound, cancellation/failure recovery, reduced motion and resize/dispose on phone and desktop.
 - Account/device security review, dependency lockfile and browser verification remain outstanding. No deployment.
+
+## v0.2.5 presentation controls
+- v0.2.4 CI was in progress when checked. No success claimed yet.
+- Added eight preference tests covering defaults, validation, OS override, storage failure, persistence and reset/subscriptions.
+- New CI and browser checks pending: keyboard focus, touch target layout, settings disclosure, OS preference changes and mid-presentation reduced motion, storage denial, fullscreen enter/exit and unsupported devices. Audio preference is stored only; audio playback is not implemented.
+- Browser/physical-device tests, lockfile and owner security review remain outstanding. No deployment.

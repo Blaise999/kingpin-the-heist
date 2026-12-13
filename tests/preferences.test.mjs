@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DEFAULTS,KEY,parsePreferences,readPreferences,writePreferences,effectiveReducedMotion,PreferenceStore} from '../src/core/preferences.ts';
+const memory=()=>{const map=new Map();return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};};
+test('safe defaults for missing and malformed storage',()=>{for(const raw of [null,'{','null','4','[]'])assert.deepEqual(parsePreferences(raw),DEFAULTS);});
+test('strict booleans only',()=>{assert.deepEqual(parsePreferences('{"reduceMotion":"yes","muted":0}'),DEFAULTS);});
+test('valid partial preference is preserved',()=>{assert.deepEqual(parsePreferences('{"reduceMotion":true}'),{reduceMotion:true,muted:true});});
+test('system motion preference always wins',()=>{assert.equal(effectiveReducedMotion(DEFAULTS,true),true);assert.equal(effectiveReducedMotion({reduceMotion:true,muted:true},false),true);assert.equal(effectiveReducedMotion(DEFAULTS,false),false);});
+test('storage round trip',()=>{const s=memory();const p={reduceMotion:true,muted:false};assert.equal(writePreferences(p,s),true);assert.deepEqual(readPreferences(s),p);assert.ok(s.getItem(KEY));});
+test('blocked storage degrades safely',()=>{const s={getItem(){throw Error('blocked');},setItem(){throw Error('blocked');}};assert.deepEqual(readPreferences(s),DEFAULTS);assert.equal(writePreferences(DEFAULTS,s),false);});
+test('store updates without persistent storage',()=>{const s=new PreferenceStore();assert.equal(s.update({reduceMotion:true}),false);assert.equal(s.snapshot.reduceMotion,true);assert.equal(s.snapshot.muted,true);});
+test('reset and unsubscribe',()=>{const s=new PreferenceStore(memory());const values=[];const off=s.subscribe(p=>values.push(p));s.update({muted:false});off();s.reset();assert.equal(values.length,2);assert.deepEqual(s.snapshot,DEFAULTS);assert.ok(Object.isFrozen(s.snapshot));});

@@ -1,4 +1,4 @@
-# Technical design — 0.2.4
+# Technical design — 0.2.5
 
 The DOM shell owns accessible controls and status. PixiJS owns a fixed 1000 × 760 logical scene rendered into a dynamically sized canvas with aspect-preserving stage transforms.
 
@@ -34,4 +34,7 @@ Each tile applies a neutral hidden, stationary, moving or settling pose independ
 ## Editorial showcase
 A frozen, three-chapter storyboard supplies explicitly authored decorative display compositions. ShowcasePlayer owns the chapter cursor and last completed frame. It prepares one finite presentation at a time and commits the cursor only on completion; a cancelled or failed presentation does not advance. The scene renders timed column samples, restores the last completed frame after failure, and removes the ticker when disposed. Reduced-motion presentation applies the chapter composition immediately. No random selection, wagering, scoring, prizes, or financial behavior. Existing fixtures remain as test utilities. The storyboard and orchestration are separate from the Pixi scene.
 
-Next: v0.2.5 presentation controls and accessibility settings.
+## Presentation controls
+Native buttons, a disclosure-based settings panel and checkboxes support keyboard and touch without custom key interception. The preference store validates and persists only two booleans, with safe in-memory fallback. System reduced-motion always wins; enabling reduced motion during an active chapter immediately applies the authored destination and completes that presentation. Fullscreen is exposed only where the standard browser API is supported; failures are reported, and no fullscreen simulation or forced orientation is used. Muted preference defaults to true and is reserved for the later audio phase; there is no playback yet. Existing viewport resizing adapts to fullscreen and settings expansion.
+
+Next: v0.2.6 mock display API architecture.

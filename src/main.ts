@@ -4,10 +4,15 @@ import { ViewportController } from './core/ViewportController';
 import { Engine } from './core/Engine';
 import { VaultScene } from './scenes/VaultScene';
 import { bindControls } from './ui/controls';
+import { bindSettings } from './ui/settings';
+import { PreferenceStore,effectiveReducedMotion } from './core/preferences';
 import { bindLoading } from './ui/loading';
 import { AssetBundle } from './assets/AssetLoader';
 
 const state = new AppState();
+const storage=()=>{try{return window.localStorage;}catch{return undefined;}};
+const preferences=new PreferenceStore(storage());
+const reducedMotion=()=>effectiveReducedMotion(preferences.snapshot,window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 let engine: Engine | null = null;
 let viewport: ViewportController | null = null;
 let bundle: AssetBundle | null = null;
@@ -55,7 +60,7 @@ async function boot(): Promise<void> {
     });
     if (!active()) { await assets.dispose(); return; }
     bundle = assets;
-    scene = new VaultScene(next.app.ticker, assets.get('emblem'));
+    scene = new VaultScene(next.app.ticker, assets.get('emblem'), reducedMotion);
     next.scenes.mount(scene);
     viewport = new ViewportController(host, next.app);
     viewport.start();
@@ -78,11 +83,13 @@ async function preview(): Promise<void> {
 }
 
 const unbindControls = bindControls(state, () => { void preview(); });
+const unbindSettings=bindSettings(preferences,()=>{if(reducedMotion())scene?.finishWithoutMotion();});
 const unbindLoading = bindLoading(state, () => { void boot(); });
 function dispose(): void {
   if (!state.dispatch({ type: 'dispose' })) return;
   unbindControls();
   unbindLoading();
+  unbindSettings();
   releaseResources();
   window.removeEventListener('pagehide', onPageHide);
 }

@@ -10,8 +10,9 @@ export class VaultScene implements Scene {
  private readonly player=new ShowcasePlayer();
  private disposed=false;
  private cancelPreview:(()=>void)|null=null;
+ private finishImmediately:(()=>void)|null=null;
 
- constructor(private readonly ticker:Ticker,emblem?:Texture){
+ constructor(private readonly ticker:Ticker,emblem?:Texture,private readonly reducedMotion:()=>boolean=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   this.grid=new ReelGrid(emblem);
   this.grid.position.set((VIEW.width-this.grid.gridWidth)/2,(VIEW.height-this.grid.gridHeight)/2);
   this.root.addChild(this.grid);this.grid.setFrame(this.player.frame);
@@ -21,7 +22,7 @@ export class VaultScene implements Scene {
   if(this.disposed||this.cancelPreview)return;
   const plan=this.player.begin();
   try{
-   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   if(this.reducedMotion()){
     this.grid.setFrame(plan.chapter.frame);this.player.complete(plan);return;
    }
    await this.present(plan);
@@ -36,28 +37,31 @@ export class VaultScene implements Scene {
   return new Promise<void>((resolve,reject)=>{
    const start=performance.now();
    const stop=()=>{
-    this.ticker.remove(tick);this.cancelPreview=null;
+    this.ticker.remove(tick);this.cancelPreview=null;this.finishImmediately=null;
    };
    const cancel=()=>{
     stop();this.player.cancel(plan);resolve();
    };
+   const complete=()=>{
+    try{this.grid.setFrame(plan.chapter.frame);this.player.complete(plan);stop();resolve();}
+    catch(error){stop();reject(error);}
+   };
    const tick=()=>{
     try{
      const elapsed=performance.now()-start;
-     if(elapsed>=plan.totalMs){
-      this.grid.setFrame(plan.chapter.frame);
-      this.player.complete(plan);stop();resolve();return;
-     }
+     if(elapsed>=plan.totalMs||this.reducedMotion()){complete();return;}
      for(let i=0;i<plan.strips.length;i++){
       const {sample,pose}=columnAt(plan,i,elapsed);
       this.grid.showColumn(i,sample,pose);
      }
     }catch(error){stop();reject(error);}
    };
-   this.cancelPreview=cancel;
+   this.cancelPreview=cancel;this.finishImmediately=complete;
    this.ticker.add(tick);
   });
  }
+
+ finishWithoutMotion():void{if(!this.disposed)this.finishImmediately?.();}
 
  dispose():void{
   if(this.disposed)return;this.disposed=true;
