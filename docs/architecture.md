@@ -1,4 +1,4 @@
-# Technical design — 0.3.2
+# Technical design — 0.3.3
 
 The DOM shell owns accessible controls and status. PixiJS owns a fixed 1000 × 760 logical scene rendered into a dynamically sized canvas with aspect-preserving stage transforms.
 
@@ -49,4 +49,7 @@ The primary mark consists of seven custom SVG path glyphs, with a derived K init
 ## Environment layer
 A responsive picture selects a standalone portrait or landscape architectural SVG. The fixed, pointer-transparent DOM layer is behind the shell; contrast scrims preserve the editorial interface, and forced-colors mode suppresses the illustration. This avoids a second Pixi texture and leaves canvas geometry, loading, preferences and playback unchanged. Existing body gradients provide a fallback if the decorative asset cannot load. Asset sizing and actual rendered contrast require browser QA.
 
-Next: v0.3.3 decorative symbol artwork.
+## Decorative artwork
+The optional local symbol textures are bundle-owned. An artwork lookup passes through the scene, grid and reel to each pooled tile. The existing sprite swaps textures on identity changes; procedural fallbacks remain. A 108-unit art area preserves the caption region. Atlas optimization and browser QA remain pending.
+
+Next: v0.3.4 mastermind character artwork.

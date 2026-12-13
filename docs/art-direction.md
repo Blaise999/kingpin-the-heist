@@ -1,4 +1,4 @@
-# KINGPIN: The Heist — Art direction v0.3.2
+# KINGPIN: The Heist — Art direction v0.3.3
 
 ## Creative concept
 A luxury crime-thriller editorial showcase: private vault, midnight burgundy, blackened steel, aged brass, champagne highlights. Restrained rather than neon. Objects are photographed like artifacts in a premium watch advertisement. Original identity; no copied studio logos, characters or licensed brand marks.
@@ -34,3 +34,6 @@ Keep the supplied aspect ratio; do not stretch, add a gradient, or outline the g
 
 ## Environment implementation
 The Midnight Vault is a stylized architectural illustration rather than photorealistic 3D. Blackened steel and restrained brass rings form the vault silhouette, with recessed panels, floor perspective and warm/burgundy pools of light. The 16:9 composition places the door off-center to reserve negative space for the editorial title. The 9:16 composition is separately drawn with a higher centered door. Both are responsive decorative layers with contrast scrims. No image generation or external photography was used; the decision to use editable SVG source instead of the planned WebP is provisional pending visual QA. No final character or symbol artwork is included.
+
+## Collectible object study
+Ten independently constructed vector illustrations depict assay bars, a steel vault, antique key, stitched-strap watch, faceted wine gemstone, tarnished crown, leather case, dark metal mask, branded seal and engraved metal card. Shared directional lighting and a restrained material palette establish coherence. Each uses a transparent 768 × 768 master. The seal reuses the original K path. The art is stylized and editable rather than photorealistic. No stock assets or generated raster art were imported. Small-size visual QA and runtime texture optimization remain pending.

@@ -1,6 +1,7 @@
 import { Container,type Ticker,type Texture } from 'pixi.js';
 import { VIEW } from '../core/config';
 import type { Scene } from '../core/SceneManager';
+import type { ArtworkLookup } from '../reels/SymbolTile';
 import { ReelGrid } from '../reels/ReelGrid';
 import { ShowcasePlayer,columnAt,type ChapterPlan } from './showcasePlayer';
 
@@ -13,8 +14,8 @@ export class VaultScene implements Scene {
  private cancelPreview:(()=>void)|null=null;
  private finishImmediately:(()=>void)|null=null;
 
- constructor(private readonly ticker:Ticker,emblem?:Texture,private readonly reducedMotion:()=>boolean=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  this.grid=new ReelGrid(emblem);
+ constructor(private readonly ticker:Ticker,emblem?:Texture,private readonly reducedMotion:()=>boolean=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,artwork?:ArtworkLookup){
+  this.grid=new ReelGrid(emblem,artwork);
   this.grid.position.set((VIEW.width-this.grid.gridWidth)/2,(VIEW.height-this.grid.gridHeight)/2);
   this.root.addChild(this.grid);this.grid.setFrame(this.player.frame);
  }

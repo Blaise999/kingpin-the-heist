@@ -41,5 +41,6 @@ Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfir
 ## Phase 3 checkpoint
 - v0.3.0: semantic color tokens, renderer palette, provisional typography and art direction, interface styling, six new tests and preference syntax correction committed; CI passed (49076227470), browser verification pending.
 - v0.3.1: original machined path wordmark, derived initial, typography hierarchy, favicon/loader/scene seal integration and four tests committed; CI passed (49076465510); runtime verification pending.
-- v0.3.2: two original architectural SVG environment compositions, responsive picture integration, contrast scrims and four tests committed; visual refinement and CI/runtime verification pending.
-- v0.3.3: next — decorative symbol artwork.
+- v0.3.2: two original architectural SVG environment compositions, responsive picture integration, contrast scrims and four tests committed; CI passed (49076647692); visual refinement and runtime verification pending.
+- v0.3.3: ten original vector object illustrations, shared texture integration, fallbacks and four tests committed; visual review and CI pending.
+- v0.3.4: next — mastermind character artwork.

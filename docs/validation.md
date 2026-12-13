@@ -99,3 +99,8 @@ Unexpected executable additions were observed at the branch head and the corresp
 - v0.3.1 CI run 49076465510 passed.
 - Four new structural tests cover master dimensions, local SVG dependencies, source size, responsive references and layer separation. New CI pending.
 - Verify portrait and landscape framing, image failure fallback, actual text contrast, fullscreen behavior, scrolling and device performance. No browser rendering or photorealism verification performed. Lockfile and owner security review remain outstanding. No deployment.
+
+## v0.3.3 object art
+- v0.3.2 CI 49076647692 passed.
+- Four structural tests cover symbol completeness, master dimensions, local dependencies and lookup integration. New CI pending.
+- Check alpha edges, small-size readability, texture loading/fallback, caption clearance, repeated previews and mobile memory in browsers. Final raster refinement, atlas optimization, lockfile and owner security review remain open. No deployment.

@@ -9,3 +9,6 @@ The runtime wordmark, favicon and transparent seal share the original hand-const
 
 ## Environment v0.3.2
 Two original, self-contained architectural SVG compositions (landscape and portrait) are rendered by a responsive HTML picture. They use authored geometry, gradients and a small repeat pattern rather than external photography or generated raster artwork. No network dependency, SVG filters or animated background. The CSS gradient remains the fallback; the Pixi canvas is unchanged. Final raster refinement and optimization are optional later art work, not delivered here.
+
+## Collectible artwork v0.3.3
+Ten original editable transparent SVG masters in symbols/. No third-party assets or remote resources. The seal incorporates the original K. Runtime textures remain bundle-owned, and procedural fallbacks remain available. Atlas optimization is future work.

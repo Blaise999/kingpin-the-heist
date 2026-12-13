@@ -44,6 +44,8 @@ function drawIcon(g: Graphics, id: SymbolId): void {
   }
 }
 
+export type ArtworkLookup = (id:SymbolId)=>Texture|undefined;
+
 export class SymbolTile extends Container {
   private readonly icon = new Graphics();
   private readonly art = new Container();
@@ -52,11 +54,11 @@ export class SymbolTile extends Container {
   private pose: SymbolPose = HIDDEN_POSE;
   private readonly caption: Text;
   private symbol: SymbolId | null = null;
-  constructor(texture?: Texture) {
+  constructor(texture?: Texture,private readonly artwork?:ArtworkLookup) {
     super();
     const plate = new Graphics().roundRect(0,0,CELL_W,CELL_H,9).fill(PALETTE.tile).stroke({color:PALETTE.edge,width:2})
       .roundRect(7,7,CELL_W-14,CELL_H-14,5).stroke({color:PALETTE.inset,width:1});
-    this.art.position.set(CELL_W/2,62);
+    this.art.position.set(CELL_W/2,60);
     this.emblemTexture=texture;
     this.emblem=new Sprite(texture ?? Texture.EMPTY);
     this.emblem.anchor.set(.5);
@@ -77,17 +79,23 @@ export class SymbolTile extends Container {
     if (width > CELL_W-20) this.caption.scale.set((CELL_W-20)/width);
   }
   private refreshArtwork():void {
-    const useTexture=this.symbol==='SEAL'&&this.emblemTexture!==undefined;
-    this.icon.visible=!useTexture;
-    this.emblem.visible=useTexture;
-    if(!useTexture&&this.symbol!==null)drawIcon(this.icon,this.symbol);
+    const original=this.symbol===null?undefined:this.artwork?.(this.symbol);
+    const texture=original??(this.symbol==='SEAL'?this.emblemTexture:undefined);
+    this.icon.visible=!texture;
+    this.emblem.visible=!!texture;
+    if(texture){
+      this.emblem.texture=texture;
+      const size=original?108:76;
+      this.emblem.width=size;this.emblem.height=size;
+    }else{
+      this.emblem.texture=Texture.EMPTY;
+      if(this.symbol!==null)drawIcon(this.icon,this.symbol);
+    }
   }
   // The caller owns the texture lease. Never destroy shared textures here.
   setEmblemTexture(texture?:Texture):void {
     if(texture===this.emblemTexture)return;
     this.emblemTexture=texture;
-    this.emblem.texture=texture??Texture.EMPTY;
-    this.emblem.width=76;this.emblem.height=76;
     this.refreshArtwork();
   }
   applyPose(pose:SymbolPose):void {
