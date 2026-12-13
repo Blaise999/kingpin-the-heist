@@ -32,5 +32,6 @@ Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfir
 - v0.2.0: reusable five-column visual grid, twenty tiles, ten distinct vector placeholder symbols and fixture validation tests implemented; CI failed on PixiJS property collision; corrected in v0.2.1; type check passed.
 - v0.2.1: buffered continuous visual strip, pure sampler, tests and compatibility fix committed; CI type check passed; 31/32 unit tests passed (fixture coverage assertion fixed in v0.2.2).
 - v0.2.2: smooth velocity profile, elapsed-time visual travel, endpoint guard, corrected fixture coverage and twelve new tests committed; Type check passed; 43/44 tests passed (floating-point assertion corrected in v0.2.3).
-- v0.2.3: independent neutral symbol presentation, resettable pooled tiles, emblem replacement interface and eight tests implemented; CI/runtime verification pending.
-- v0.2.4: next — authored demonstration sequences.
+- v0.2.3: independent neutral symbol presentation, resettable pooled tiles, emblem replacement interface and eight tests implemented; CI passed (49075428897); runtime verification pending.
+- v0.2.4: three-chapter authored storyboard and presentation orchestration implemented; six storyboard tests added; CI/runtime verification pending.
+- v0.2.5: next — presentation controls and accessibility settings.

@@ -67,3 +67,9 @@ Unexpected executable additions were observed at the branch head and the corresp
 - v0.2.2 CI run 49075239001 passed type checking and 43/44 tests. The elapsed-time comparison differed by 1e-16 because equivalent timestamps were computed through different floating-point operations. The test now uses 1e-12 tolerance; animation implementation unchanged.
 - Added eight presentation-pose unit tests. New CI pending. Browser integration checks pending: all 20 tiles restore baseline appearance, hidden buffer never leaks, repeated previews, optional emblem replacement, no shared texture destruction, reduced motion, resize and teardown.
 - Account/device review and committed dependency lockfile remain outstanding. No deployment.
+
+## v0.2.4 editorial showcase
+- v0.2.3 CI run 49075428897 passed. The prior numerical test fix is verified.
+- Added six pure storyboard tests: frame validity, chapter uniqueness, sequence order, input validation, immutability and symbol coverage. CI for the new revision is pending.
+- Player orchestration is not yet covered by browser integration tests. Verify three repeated chapter changes, wraparound, cancellation/failure recovery, reduced motion and resize/dispose on phone and desktop.
+- Account/device security review, dependency lockfile and browser verification remain outstanding. No deployment.

@@ -1,4 +1,4 @@
-# Technical design — 0.2.3
+# Technical design — 0.2.4
 
 The DOM shell owns accessible controls and status. PixiJS owns a fixed 1000 × 760 logical scene rendered into a dynamically sized canvas with aspect-preserving stage transforms.
 
@@ -31,4 +31,7 @@ The motion profile integrates a smoothstep velocity ramp over the first 22% of d
 ## Symbol presentation lifecycle
 Each tile applies a neutral hidden, stationary, moving or settling pose independently of its symbol identity. The art group is separate from the fixed plate and caption, preserving geometry. A 120 ms smooth opacity normalization follows each column's motion; the existing scene ticker drives it, with no per-symbol timers. Reduced motion bypasses this transition. Hidden pooled tiles reset their visual pose. The emblem sprite can accept a replacement shared texture or revert to vector art; the caller must retain the asset lease until all referencing tiles are disposed or updated. No symbol-dependent rewards, celebration or financial behavior is present. Final artwork and advanced animation remain future milestones.
 
-Next: v0.2.4 authored demonstration sequences.
+## Editorial showcase
+A frozen, three-chapter storyboard supplies explicitly authored decorative display compositions. ShowcasePlayer owns the chapter cursor and last completed frame. It prepares one finite presentation at a time and commits the cursor only on completion; a cancelled or failed presentation does not advance. The scene renders timed column samples, restores the last completed frame after failure, and removes the ticker when disposed. Reduced-motion presentation applies the chapter composition immediately. No random selection, wagering, scoring, prizes, or financial behavior. Existing fixtures remain as test utilities. The storyboard and orchestration are separate from the Pixi scene.
+
+Next: v0.2.5 presentation controls and accessibility settings.
