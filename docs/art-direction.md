@@ -1,4 +1,4 @@
-# KINGPIN: The Heist — Art direction v0.3.0
+# KINGPIN: The Heist — Art direction v0.3.1
 
 ## Creative concept
 A luxury crime-thriller editorial showcase: private vault, midnight burgundy, blackened steel, aged brass, champagne highlights. Restrained rather than neon. Objects are photographed like artifacts in a premium watch advertisement. Original identity; no copied studio logos, characters or licensed brand marks.
@@ -9,7 +9,7 @@ A luxury crime-thriller editorial showcase: private vault, midnight burgundy, bl
 - Antique gold #b8965c: frame, small accents, primary control.
 - Champagne #e2c694: high-light metal and display typography.
 - Ivory #e7d6b7 and muted bronze #bda68a: readable interface copy.
-- Georgia and Arial are temporary offline-safe font stacks; final wordmark/type selection is v0.3.1.
+- The KINGPIN wordmark is seven individually drawn, chamfered glyphs in flat champagne. Its narrow I, open angular G and machined K form a distinctive editorial identity, with no crown, shield, crest, bevel, chrome or stock monogram. The compact initial used in the favicon and seal is derived from that same K, not a second brand concept. The subtitle and metadata use a restrained monospace stack; interface copy uses system sans-serif. No external fonts are required.
 - CSS and Pixi colors use semantic tokens and are checked for parity.
 
 ## Composition
@@ -27,4 +27,7 @@ Desktop: left editorial title, right framed 5 × 4 art display. Phone portrait: 
 Art lighting: single warm upper-left key, subtle burgundy rim, neutral shadows; distinguish silhouettes at small size. Each symbol should fit a common optical bounding box. No watermarks, no third-party marks, no readable text in generated artwork. Keep source/license records; final runtime files should be compressed and measured, not simply ship full masters. Proposed dimensions are starting targets, subject to device testing.
 
 ## Quality gates
-Readable captions and controls, contrast targets on solid surfaces, no horizontal overflow at 320 CSS pixels, intact artwork framing, accessible reduced-motion mode. Actual browser and physical-device visual inspection is still required. This document defines direction; final logo, artwork and texture packaging are subsequent milestones.
+Readable captions and controls, contrast targets on solid surfaces, no horizontal overflow at 320 CSS pixels, intact artwork framing, accessible reduced-motion mode. Actual browser and physical-device visual inspection is still required. This document defines direction; the wordmark is implemented; final environment, character artwork and texture packaging are subsequent milestones.
+
+## Wordmark use
+Keep the supplied aspect ratio; do not stretch, add a gradient, or outline the glyphs. Use at least 10 units of clear space at the 462 × 120 master scale. At very small sizes use the derived K initial. The assets are original path geometry but have not undergone trademark clearance. Browser QA and visual review remain open.

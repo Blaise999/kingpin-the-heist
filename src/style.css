@@ -88,3 +88,14 @@ button,.settings summary{border-radius:var(--kp-radius-control)}
 @media(min-width:1050px) and (min-height:550px){.title p:last-child{margin-inline:0}}
 @media(max-width:600px){.title p:last-child{max-width:29ch}.machine{border-radius:10px}}
 @media(orientation:landscape) and (max-height:540px){.title p:last-child{margin-inline:0}.utility-bar{gap:5px}.settings summary,.utility-bar .secondary{min-height:44px;padding:8px}}
+
+/* Machined letterforms, not a font-dependent logo. */
+.title .brand-lockup{margin:clamp(10px,2vw,22px) 0;line-height:1;text-shadow:none;letter-spacing:normal}
+.brand-wordmark{display:block;width:100%;height:auto;max-width:462px;margin-inline:auto}
+.title .brand-lockup span{display:block;margin:8px auto 0;font:600 clamp(10px,1.4vw,14px)/1.4 var(--kp-meta-font);letter-spacing:.36em;color:var(--kp-ivory)}
+header,footer,.machine-header,.loader-kicker,.controls small{font-family:var(--kp-meta-font);font-weight:500}
+.loader-mark{display:block;width:clamp(30px,8vw,64px);height:auto;margin:0 auto 6px}
+.loader h2{font-weight:650;letter-spacing:-.025em}
+@media(min-width:1050px) and (min-height:550px){.brand-wordmark{margin-inline:0}.title .brand-lockup span{margin-inline:0;padding-left:2.2%}}
+@media(max-width:600px){.brand-wordmark{width:min(90%,350px)}}
+@media(orientation:landscape) and (max-height:540px){.brand-wordmark{width:100%;margin-inline:0}.title .brand-lockup span{font-size:9px;letter-spacing:.2em;margin:5px 0 0;padding-left:2.2%}.loader-mark{width:28px;margin-bottom:2px}}

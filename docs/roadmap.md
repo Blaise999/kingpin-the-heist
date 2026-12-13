@@ -39,5 +39,6 @@ Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfir
 - Phase 2 implementation complete; validation debt remains. Phase 3 implementation begins below.
 
 ## Phase 3 checkpoint
-- v0.3.0: semantic color tokens, renderer palette, provisional typography and art direction, interface styling, six new tests and preference syntax correction committed; CI and browser verification pending.
-- v0.3.1: next — original wordmark and typography.
+- v0.3.0: semantic color tokens, renderer palette, provisional typography and art direction, interface styling, six new tests and preference syntax correction committed; CI passed (49076227470), browser verification pending.
+- v0.3.1: original machined path wordmark, derived initial, typography hierarchy, favicon/loader/scene seal integration and four tests committed; CI/runtime verification pending.
+- v0.3.2: next — cinematic vault environment.

@@ -89,3 +89,8 @@ Unexpected executable additions were observed at the branch head and the corresp
 - v0.2.6 CI run 49076031205 passed type checking, but Node strip-only mode rejected the PreferenceStore constructor parameter property. Replaced it with an explicit field and assignment without changing behavior. All other 68 tests passed; the eight preference tests did not run in that revision.
 - Added six design-system tests for token parity, solid color contrast and RGB validity. Total expected tests: 82. New CI pending.
 - Verify typography, contrast over actual background, settings and safe areas on phone/desktop; final artwork and device QA remain pending. Dependency lockfile and owner security review remain open. No deployment.
+
+## v0.3.1 brand identity
+- v0.3.0 CI run 49076227470 completed successfully.
+- Added four asset integration tests for path count, no external resources, shared initial and references. Latest CI pending.
+- Verify small-size legibility, wordmark aspect ratio, loader layout, seal texture fallback, favicon behavior and base-path routing in browsers. Trademark clearance, lockfile, device QA and owner security review remain outstanding. No deployment.

@@ -1,4 +1,4 @@
-# Technical design — 0.3.0
+# Technical design — 0.3.1
 
 The DOM shell owns accessible controls and status. PixiJS owns a fixed 1000 × 760 logical scene rendered into a dynamically sized canvas with aspect-preserving stage transforms.
 
@@ -43,4 +43,7 @@ ShowcaseSource defines the asynchronous chapter contract. The default transport 
 ## Design system
 Semantic CSS tokens and Pixi RGB colors share a tested palette. Existing layout, settings, and authored preview behavior are retained. The art-direction document specifies provisional palette, typography, compositions and asset targets; imagery and final wordmark remain pending. Contrast tests apply to selected solid color pairs, not rendered screenshots.
 
-Next: v0.3.1 original wordmark and typography.
+## Brand identity
+The primary mark consists of seven custom SVG path glyphs, with a derived K initial for the favicon and transparent seal. HTML uses the Vite base URL for the primary wordmark, favicon and loader seal. Pixi's optional emblem texture uses the same brand seal. No font loading or external artwork dependencies are introduced. The primary heading retains alternative text, and the loader mark is decorative. Responsive styles retain the aspect ratio.
+
+Next: v0.3.2 cinematic vault environment.

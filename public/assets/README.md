@@ -3,3 +3,6 @@
 The initial vault bundle loads an original placeholder SVG from placeholders/emblem.svg. If it is unavailable, ReelView uses its procedural vector emblem instead. This is not final art.
 
 Declare texture IDs, URLs and required/optional flags in src/assets/manifest.ts. Keep runtime asset paths relative to Vite BASE_URL. Future original assets go in backgrounds/, symbols/, characters/, animations/, audio/ and fonts/. Record source and usage rights for each imported asset. Texture atlas, audio and Spine loaders will be added when those formats enter the project.
+
+## Brand v0.3.1
+The runtime wordmark, favicon and transparent seal share the original hand-constructed K glyph. They are authored SVG paths, not font outlines taken from a third-party typeface. The vault manifest now references brand/seal.svg. The old emblem remains only as historical placeholder source. All three SVG assets are original project assets; no remote resources or third-party artwork are embedded.

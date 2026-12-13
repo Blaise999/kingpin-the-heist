@@ -21,8 +21,9 @@
   --kp-track: #392a24;
   --kp-notice: #c4af93;
   --kp-focus: #ffffff;
-  --kp-display-font: Georgia, 'Times New Roman', serif;
-  --kp-ui-font: Arial, Helvetica, sans-serif;
+  --kp-display-font: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --kp-meta-font: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --kp-ui-font: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --kp-radius-panel: 14px;
   --kp-radius-control: 6px;
   --kp-shadow-panel: 0 22px 70px #0008, inset 0 1px 0 #ffffff0a;
