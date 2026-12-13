@@ -1,4 +1,4 @@
-# Technical design — 0.2.2
+# Technical design — 0.2.3
 
 The DOM shell owns accessible controls and status. PixiJS owns a fixed 1000 × 760 logical scene rendered into a dynamically sized canvas with aspect-preserving stage transforms.
 
@@ -28,4 +28,7 @@ Each column samples a finite authored strip from the previous frame through deco
 ## Visual motion profile
 The motion profile integrates a smoothstep velocity ramp over the first 22% of duration, constant cruise over 48%, and a smooth deceleration over the final 30%. Its distance is normalized by the area under the velocity curve (0.74). All columns use the same nominal cruise rate of one cell per 110 ms; longer authored strips finish later. Six through ten cell travel distances give approximately 892–1486 ms durations. Motion is based on absolute elapsed time rather than frame count, has no intentional overshoot, and aligns to the authored destination. Reduced-motion and responsive scene scaling remain unchanged. These are provisional animation-design values, not measured device performance.
 
-Next: v0.2.3 symbol visual lifecycle.
+## Symbol presentation lifecycle
+Each tile applies a neutral hidden, stationary, moving or settling pose independently of its symbol identity. The art group is separate from the fixed plate and caption, preserving geometry. A 120 ms smooth opacity normalization follows each column's motion; the existing scene ticker drives it, with no per-symbol timers. Reduced motion bypasses this transition. Hidden pooled tiles reset their visual pose. The emblem sprite can accept a replacement shared texture or revert to vector art; the caller must retain the asset lease until all referencing tiles are disposed or updated. No symbol-dependent rewards, celebration or financial behavior is present. Final artwork and advanced animation remain future milestones.
+
+Next: v0.2.4 authored demonstration sequences.

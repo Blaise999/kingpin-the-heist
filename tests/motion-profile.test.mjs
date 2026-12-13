@@ -28,7 +28,8 @@ test('each additional cell adds the same travel time',()=>{
 test('elapsed-time sampling is independent of update frequency',()=>{
  const target=T*.63;
  const dense=Array.from({length:61},(_,i)=>motionProgress(target*i/60,T));
- assert.equal(dense.at(-1),motionProgress(target,T));
+ close(dense.at(-1),motionProgress(target,T),1e-12);
+ assert.equal(motionProgress(target,T),motionProgress(target,T));
 });
 test('invalid timing and travel distances reject',()=>{
  for(const v of [0,-1,1.5,Infinity,NaN])assert.throws(()=>durationForCells(v));

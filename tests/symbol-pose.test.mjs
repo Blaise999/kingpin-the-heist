@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {SETTLE_MS,REST_POSE,HIDDEN_POSE,MOVING_POSE,settlePose} from '../src/reels/symbolPose.ts';
+test('stationary appearance is the unmodified baseline',()=>{assert.deepEqual(REST_POSE,{phase:'stationary',visible:true,scale:1,alpha:1});});
+test('hidden buffer resets presentation',()=>{assert.equal(HIDDEN_POSE.visible,false);assert.equal(HIDDEN_POSE.alpha,1);assert.equal(HIDDEN_POSE.scale,1);});
+test('settling begins at moving opacity',()=>{const p=settlePose(0);assert.equal(p.alpha,MOVING_POSE.alpha);assert.equal(p.phase,'settling');});
+test('settling is monotonic and bounded',()=>{let last=MOVING_POSE.alpha;for(let i=0;i<=SETTLE_MS;i++){const p=settlePose(i);assert.ok(p.alpha>=last&&p.alpha<=1);assert.equal(p.scale,1);last=p.alpha;}});
+test('completion restores exact stationary state',()=>{assert.equal(settlePose(SETTLE_MS),REST_POSE);assert.equal(settlePose(10000),REST_POSE);});
+test('reduced motion bypasses settling',()=>{assert.equal(settlePose(0,true),REST_POSE);assert.equal(settlePose(60,true),REST_POSE);});
+test('negative elapsed time clamps to initial pose',()=>{assert.deepEqual(settlePose(-50),settlePose(0));});
+test('invalid timing is rejected',()=>{for(const x of [NaN,Infinity,-Infinity])assert.throws(()=>settlePose(x));});

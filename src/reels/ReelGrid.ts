@@ -3,6 +3,7 @@ import { COLS, ROWS, assertFrame, type DisplayFrame } from '../services/fixtures
 import { CELL_W, CELL_H, GAP, gridExtent } from './geometry';
 import { ReelView } from './ReelView';
 import type { StripSample } from './stripMotion';
+import type { SymbolPose } from './symbolPose';
 
 export class ReelGrid extends Container {
   readonly gridWidth=gridExtent(COLS,CELL_W);
@@ -24,9 +25,9 @@ export class ReelGrid extends Container {
     assertFrame(frame);
     this.columns.forEach((view,index)=>{view.setSymbols(frame[index]!);});
   }
-  showColumn(index:number,sample:StripSample):void {
+  showColumn(index:number,sample:StripSample,pose?:SymbolPose):void {
     const view=this.columns[index];
     if(!Number.isInteger(index)||!view)throw new Error('Invalid visual column index');
-    view.showSample(sample);
+    view.showSample(sample,pose);
   }
 }

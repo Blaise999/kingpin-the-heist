@@ -3,6 +3,7 @@ import { ROWS, assertColumn, isSymbol, type SymbolId } from '../services/fixture
 import { CELL_W, CELL_H, GAP, gridExtent } from './geometry';
 import { SymbolTile } from './SymbolTile';
 import type { StripSample } from './stripMotion';
+import { HIDDEN_POSE, REST_POSE, MOVING_POSE, type SymbolPose } from './symbolPose';
 
 export class ReelView extends Container {
   private readonly tiles: SymbolTile[]=[];
@@ -17,18 +18,19 @@ export class ReelView extends Container {
     }
   }
   setSymbols(symbols: readonly SymbolId[]):void {
-    assertColumn(symbols);this.apply(symbols,0);
+    assertColumn(symbols);this.apply(symbols,0,REST_POSE);
   }
-  showSample(sample:StripSample):void {
+  showSample(sample:StripSample,pose:SymbolPose=sample.complete?REST_POSE:MOVING_POSE):void {
     if(sample.symbols.length!==(sample.complete?ROWS:ROWS+1)||!Array.from(sample.symbols).every(isSymbol)||
        !Number.isFinite(sample.fraction)||sample.fraction<0||sample.fraction>=1||
        (sample.complete&&sample.fraction!==0))throw new Error('Invalid strip sample');
-    this.apply(sample.symbols,sample.fraction);
+    this.apply(sample.symbols,sample.fraction,pose);
   }
-  private apply(symbols:readonly SymbolId[],fraction:number):void {
+  private apply(symbols:readonly SymbolId[],fraction:number,pose:SymbolPose):void {
     this.tiles.forEach((tile,row)=>{
-      const symbol=symbols[row];tile.visible=symbol!==undefined;
+      const symbol=symbols[row];
       if(symbol!==undefined)tile.setSymbol(symbol);
+      tile.applyPose(symbol===undefined?HIDDEN_POSE:pose);
     });
     this.strip.y=-fraction*(CELL_H+GAP);
   }

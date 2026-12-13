@@ -1,6 +1,7 @@
-import { Container, Graphics, Sprite, Text, type Texture } from 'pixi.js';
+import { Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
 import type { SymbolId } from '../services/fixtures';
 import { CELL_W, CELL_H } from './geometry';
+import { HIDDEN_POSE, type SymbolPose } from './symbolPose';
 
 const GOLD = 0xe2c694;
 const DIM = 0xb8965c;
@@ -44,35 +45,55 @@ function drawIcon(g: Graphics, id: SymbolId): void {
 
 export class SymbolTile extends Container {
   private readonly icon = new Graphics();
-  private readonly emblem: Sprite | null;
+  private readonly art = new Container();
+  private readonly emblem: Sprite;
+  private emblemTexture: Texture | undefined;
+  private pose: SymbolPose = HIDDEN_POSE;
   private readonly caption: Text;
   private symbol: SymbolId | null = null;
   constructor(texture?: Texture) {
     super();
     const plate = new Graphics().roundRect(0,0,CELL_W,CELL_H,9).fill(0x221a1d).stroke({color:0x69533c,width:2})
       .roundRect(7,7,CELL_W-14,CELL_H-14,5).stroke({color:0x49343a,width:1});
-    this.icon.position.set(CELL_W/2,62);
-    this.emblem = texture ? new Sprite(texture) : null;
-    if (this.emblem) {
-      this.emblem.anchor.set(.5); this.emblem.position.set(CELL_W/2,62);
-      this.emblem.width=76; this.emblem.height=76; this.emblem.visible=false;
-    }
+    this.art.position.set(CELL_W/2,62);
+    this.emblemTexture=texture;
+    this.emblem=new Sprite(texture ?? Texture.EMPTY);
+    this.emblem.anchor.set(.5);
+    this.emblem.width=76;this.emblem.height=76;this.emblem.visible=false;
+    this.art.addChild(this.icon,this.emblem);
     this.caption = new Text({text:'',style:{fontFamily:'Arial',fontWeight:'700',fontSize:30,fill:GOLD,letterSpacing:1}});
     this.caption.anchor.set(.5); this.caption.position.set(CELL_W/2,122);
-    this.addChild(plate,this.icon);
-    if (this.emblem) this.addChild(this.emblem);
-    this.addChild(this.caption);
+    this.addChild(plate,this.art,this.caption);
+    this.applyPose(HIDDEN_POSE);
   }
   setSymbol(id: SymbolId): void {
     if (this.symbol === id) return;
     this.symbol = id;
-    const useTexture = id === 'SEAL' && this.emblem !== null;
-    this.icon.visible = !useTexture;
-    if (this.emblem) this.emblem.visible = useTexture;
-    if (!useTexture) drawIcon(this.icon,id);
+    this.refreshArtwork();
     this.caption.text=id;
     this.caption.scale.set(1);
     const width=this.caption.width;
     if (width > CELL_W-20) this.caption.scale.set((CELL_W-20)/width);
+  }
+  private refreshArtwork():void {
+    const useTexture=this.symbol==='SEAL'&&this.emblemTexture!==undefined;
+    this.icon.visible=!useTexture;
+    this.emblem.visible=useTexture;
+    if(!useTexture&&this.symbol!==null)drawIcon(this.icon,this.symbol);
+  }
+  // The caller owns the texture lease. Never destroy shared textures here.
+  setEmblemTexture(texture?:Texture):void {
+    if(texture===this.emblemTexture)return;
+    this.emblemTexture=texture;
+    this.emblem.texture=texture??Texture.EMPTY;
+    this.emblem.width=76;this.emblem.height=76;
+    this.refreshArtwork();
+  }
+  applyPose(pose:SymbolPose):void {
+    if(this.pose===pose&&this.visible===pose.visible)return;
+    this.pose=pose;
+    this.visible=pose.visible;
+    this.art.scale.set(pose.scale);
+    this.art.alpha=pose.alpha;
   }
 }

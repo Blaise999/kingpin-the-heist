@@ -62,3 +62,8 @@ Unexpected executable additions were observed at the branch head and the corresp
 - v0.2.1 CI run 49075072215: TypeScript passed (caption collision fixed); 31 of 32 tests passed. The failure incorrectly required all ten symbols in one authored frame. Corrected the test to inspect the full fixture cycle without changing the fixture data.
 - Added twelve motion-profile tests for bounds, monotonicity, velocity ramp, cruise, braking, continuity, staggered timing, elapsed-time sampling, invalid values, exact alignment and endpoint precision. New CI pending.
 - Runtime checks: verify motion on iOS/Android and desktop, reduced motion, rotation, tab hide/restore, repeat preview and no clipping/artifact at boundaries. Actual FPS unmeasured. Lockfile and owner-side security review remain outstanding. No deployment.
+
+## v0.2.3 symbol lifecycle
+- v0.2.2 CI run 49075239001 passed type checking and 43/44 tests. The elapsed-time comparison differed by 1e-16 because equivalent timestamps were computed through different floating-point operations. The test now uses 1e-12 tolerance; animation implementation unchanged.
+- Added eight presentation-pose unit tests. New CI pending. Browser integration checks pending: all 20 tiles restore baseline appearance, hidden buffer never leaks, repeated previews, optional emblem replacement, no shared texture destruction, reduced motion, resize and teardown.
+- Account/device review and committed dependency lockfile remain outstanding. No deployment.
