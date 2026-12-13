@@ -1,4 +1,4 @@
-# Technical design — 0.2.1
+# Technical design — 0.2.2
 
 The DOM shell owns accessible controls and status. PixiJS owns a fixed 1000 × 760 logical scene rendered into a dynamically sized canvas with aspect-preserving stage transforms.
 
@@ -23,6 +23,9 @@ AppState is the authoritative lifecycle store. Explicit transitions cover idle, 
 ReelGrid owns five masked ReelViews, the frame, column wells and validated display updates. ReelView owns five reusable SymbolTiles (four visible rows plus one buffer) and moves one strip container rather than repositioning each tile. SymbolTile updates its graphic and label only when the symbol ID changes; it provides ten distinct original vector placeholders and uses the optional loaded seal emblem when available. Display geometry and authored fixture validation are pure modules with unit coverage. Shared textures remain bundle-owned. The existing non-monetary preview behavior, reduced motion and responsive layout are retained. Final artwork remains pending.
 
 ## Continuous visual motion
-Each column samples a finite authored strip from the previous frame through decorative intermediate symbols to the destination frame. Overlapping windows and one masked buffer tile support continuous motion. The final frame is exact. Linear elapsed-time motion, staggered completion and reduced-motion support are implemented; the ticker skips completed columns and is removed on completion or disposal. No wagers or rewards.
+Each column samples a finite authored strip from the previous frame through decorative intermediate symbols to the destination frame. Overlapping windows and one masked buffer tile support continuous motion. The final frame is exact. Eased elapsed-time motion, staggered completion and reduced-motion support are implemented; the ticker skips completed columns and is removed on completion or disposal. No wagers or rewards.
 
-Next: v0.2.2 visual acceleration/deceleration.
+## Visual motion profile
+The motion profile integrates a smoothstep velocity ramp over the first 22% of duration, constant cruise over 48%, and a smooth deceleration over the final 30%. Its distance is normalized by the area under the velocity curve (0.74). All columns use the same nominal cruise rate of one cell per 110 ms; longer authored strips finish later. Six through ten cell travel distances give approximately 892–1486 ms durations. Motion is based on absolute elapsed time rather than frame count, has no intentional overshoot, and aligns to the authored destination. Reduced-motion and responsive scene scaling remain unchanged. These are provisional animation-design values, not measured device performance.
+
+Next: v0.2.3 symbol visual lifecycle.

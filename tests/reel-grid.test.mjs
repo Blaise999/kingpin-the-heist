@@ -12,7 +12,7 @@ test('fixtures are deterministic, wrap and support negative indices',()=>{
  assert.deepEqual(previewFrame(-1),previewFrame(SYMBOLS.length-1));
 });
 test('all ten symbol identifiers appear in the display fixtures',()=>{
- assert.deepEqual([...new Set(previewFrame(0).flat())].sort(),[...SYMBOLS].sort());
+ assert.deepEqual([...new Set(Array.from({length:SYMBOLS.length},(_,i)=>previewFrame(i)).flat(2))].sort(),[...SYMBOLS].sort());
 });
 test('malformed columns are rejected before rendering',()=>{
  for(const value of [null,[],['GOLD'],Array(ROWS),Array(ROWS).fill('UNKNOWN')]) assert.throws(()=>assertColumn(value));

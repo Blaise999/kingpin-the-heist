@@ -3,6 +3,7 @@ import { VIEW } from '../core/config';
 import type { Scene } from '../core/SceneManager';
 import { ReelGrid } from '../reels/ReelGrid';
 import { makeStrip,sampleStrip } from '../reels/stripMotion';
+import { durationForCells, motionProgress } from '../reels/motionProfile';
 import { COLS,previewFrame,type DisplayFrame } from '../services/fixtures';
 
 export class VaultScene implements Scene {
@@ -29,6 +30,7 @@ export class VaultScene implements Scene {
       }
       const bridgeA=previewFrame(target+2),bridgeB=previewFrame(target+4);
       const plans=Array.from({length:COLS},(_,col)=>makeStrip(this.displayed[col]!,[...bridgeA[col]!,...bridgeB[col]!].slice(0,2+col),finalFrame[col]!));
+      const durations=plans.map(plan=>durationForCells(plan.steps));
       const completed=new Set<number>();
       await new Promise<void>((resolve,reject)=>{
         const start=performance.now();
@@ -38,7 +40,7 @@ export class VaultScene implements Scene {
             const elapsed=performance.now()-start;
             plans.forEach((plan,col)=>{
               if(completed.has(col))return;
-              const sample=sampleStrip(plan,elapsed/(plan.steps*110));
+              const sample=sampleStrip(plan,motionProgress(elapsed,durations[col]!));
               this.grid.showColumn(col,sample);
               if(sample.complete)completed.add(col);
             });

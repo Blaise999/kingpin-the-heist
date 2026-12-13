@@ -57,3 +57,8 @@ Unexpected executable additions were observed at the branch head and the corresp
 ## v0.2.1 continuous visual motion
 - v0.2.0 CI 49074724929 failed because SymbolTile.label collided with PixiJS Container.label. Renamed private field to caption; new CI pending.
 - Eight strip-motion tests added. Browser checks pending: continuous movement, exact final frame, repeated preview, resizing/orientation, reduced motion and cleanup. Lockfile and owner-side security review outstanding. No deployment.
+
+## v0.2.2 motion profile
+- v0.2.1 CI run 49075072215: TypeScript passed (caption collision fixed); 31 of 32 tests passed. The failure incorrectly required all ten symbols in one authored frame. Corrected the test to inspect the full fixture cycle without changing the fixture data.
+- Added twelve motion-profile tests for bounds, monotonicity, velocity ramp, cruise, braking, continuity, staggered timing, elapsed-time sampling, invalid values, exact alignment and endpoint precision. New CI pending.
+- Runtime checks: verify motion on iOS/Android and desktop, reduced motion, rotation, tab hide/restore, repeat preview and no clipping/artifact at boundaries. Actual FPS unmeasured. Lockfile and owner-side security review remain outstanding. No deployment.

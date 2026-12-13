@@ -12,6 +12,7 @@ export function sampleStrip(plan: StripPlan, progress: number): StripSample {
   if (!Number.isFinite(progress)) throw new Error('Invalid strip progress');
   const clamped=Math.max(0,Math.min(1,progress));
   const position=clamped*plan.steps;
+  if (position >= plan.steps) return {symbols:plan.symbols.slice(plan.steps),fraction:0,complete:true};
   const first=Math.floor(position);
-  return {symbols:plan.symbols.slice(first,first+plan.rows+1),fraction:position-first,complete:clamped===1};
+  return {symbols:plan.symbols.slice(first,first+plan.rows+1),fraction:position-first,complete:false};
 }
