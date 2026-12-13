@@ -20,10 +20,14 @@ No production deployment until v1.0.0.
 - v0.1.2: lifecycle implementation committed; CI passed (49011242181); runtime regression checks pending.
 - v0.1.3: asset bundle loading, progress, retry, fallback and shared texture lifecycle implemented; CI passed (49011574730); runtime verification pending.
 - v0.1.4: responsive layout, dynamic renderer, DPR limits, visibility lifecycle and geometry tests implemented; CI passed (49012880863); browser verification pending.
-- v0.1.5: centralized lifecycle state, subscriber-driven controls/loading, retry and transition tests implemented; CI/runtime verification pending.
+- v0.1.5: centralized lifecycle state, subscriber-driven controls/loading, retry and transition tests implemented; CI passed on restored baseline (49074552046); runtime verification pending.
 - Phase 1 implementation complete; validation debt remains. Next: v0.2.0 reel visual component refinement.
 
 The project is a non-monetary visual demonstration with authored preview sequences and no wagering, deposits, prizes or real-money integration.
 
 ## Security checkpoint
-Phase 2 is on hold pending verification of the restored v0.1.5 baseline and owner-side security review. The next feature milestone remains v0.2.0.
+Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfirmed; no deployment. Feature development resumes on the verified source baseline only.
+
+## Phase 2 checkpoint
+- v0.2.0: reusable five-column visual grid, twenty tiles, ten distinct vector placeholder symbols and fixture validation tests implemented; CI/runtime checks pending.
+- v0.2.1: next — continuous masked visual strip motion.

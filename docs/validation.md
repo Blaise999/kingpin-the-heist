@@ -47,3 +47,9 @@ v0.1.2 implementation proceeds following the successful CI build; lockfile and b
 
 ## Security checkpoint
 Unexpected executable additions were observed at the branch head and the corresponding CI run failed type checking. The working tree is restored to the previously recorded v0.1.5 source baseline, with checkout credential persistence disabled. A new clean CI result and owner-side account/device security review are required before advancing. Do not execute or deploy the suspect revision. Historical commits are retained for investigation.
+
+## v0.2.0 visual component checkpoint
+- Restored baseline CI run 49074552046 passed installation, type check, unit tests, production build and audit. This confirms compilation, not account/device integrity.
+- Added eight tests for fixture validity, geometry and deterministic display data. New CI pending.
+- Browser checks: 20 tiles visible; each icon distinct; optional emblem fallback; no clipped labels; repeat preview; reduced motion; resize during preview; correct resource cleanup.
+- Historical suspicious code remains in Git history; owner-side credential/device review is not confirmed. Do not run old revisions or deploy until reviewed. Lockfile and physical browser tests remain outstanding.

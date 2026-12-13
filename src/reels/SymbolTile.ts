@@ -1,0 +1,78 @@
+import { Container, Graphics, Sprite, Text, type Texture } from 'pixi.js';
+import type { SymbolId } from '../services/fixtures';
+import { CELL_W, CELL_H } from './geometry';
+
+const GOLD = 0xe2c694;
+const DIM = 0xb8965c;
+
+function drawIcon(g: Graphics, id: SymbolId): void {
+  g.clear();
+  const stroke = {color: GOLD, width: 3};
+  const fine = {color: DIM, width: 2};
+  switch (id) {
+    case 'GOLD':
+      g.poly([-35,12,-24,-13,24,-13,35,12]).fill(0x785331).stroke(stroke);
+      g.poly([-24,-13,-15,-25,15,-25,24,-13]).fill(0xb8965c).stroke(fine);
+      g.moveTo(-35,12).lineTo(35,12).stroke(fine); break;
+    case 'VAULT':
+      g.roundRect(-29,-29,58,58,5).stroke(stroke).circle(0,0,20).stroke(fine).circle(0,0,5).fill(GOLD);
+      g.moveTo(-17,0).lineTo(17,0).moveTo(0,-17).lineTo(0,17).stroke(stroke); break;
+    case 'KEY':
+      g.circle(-15,-14,13).stroke(stroke).moveTo(-5,-4).lineTo(25,26).lineTo(32,19).moveTo(14,15).lineTo(22,7).stroke(stroke); break;
+    case 'WATCH':
+      g.roundRect(-11,-35,22,70,4).fill(0x785331).stroke(fine).circle(0,0,23).fill(0x221a1d).stroke(stroke);
+      g.moveTo(0,-13).lineTo(0,0).lineTo(11,7).stroke(stroke); break;
+    case 'GEM':
+      g.poly([-31,-10,-18,-25,18,-25,31,-10,0,29]).fill(0x644552).stroke(stroke);
+      g.moveTo(-31,-10).lineTo(31,-10).moveTo(-18,-25).lineTo(0,29).lineTo(18,-25).stroke(fine); break;
+    case 'CROWN':
+      g.poly([-33,-20,-15,-4,0,-27,15,-4,33,-20,25,24,-25,24]).fill(0x785331).stroke(stroke);
+      g.moveTo(-24,14).lineTo(24,14).stroke(fine); break;
+    case 'CASE':
+      g.roundRect(-32,-19,64,43,5).fill(0x44302a).stroke(stroke).roundRect(-12,-29,24,10,3).stroke(fine);
+      g.moveTo(-32,-2).lineTo(32,-2).stroke(fine).rect(-8,-6,16,13).fill(GOLD); break;
+    case 'MASK':
+      g.poly([-33,-20,-20,-26,0,-15,20,-26,33,-20,29,8,14,21,0,12,-14,21,-29,8]).fill(0x483039).stroke(stroke);
+      g.poly([-23,-10,-7,-5,-12,4]).fill(GOLD).poly([23,-10,7,-5,12,4]).fill(GOLD); break;
+    case 'SEAL':
+      g.poly([0,-32,32,0,0,32,-32,0]).stroke(stroke).circle(0,0,16).stroke(fine);
+      g.moveTo(-8,0).lineTo(-2,7).lineTo(11,-9).stroke(stroke); break;
+    case 'ACE':
+      g.poly([0,-30,30,8,18,19,5,15,13,31,-13,31,-5,15,-18,19,-30,8]).fill(0x785331).stroke(stroke); break;
+  }
+}
+
+export class SymbolTile extends Container {
+  private readonly icon = new Graphics();
+  private readonly emblem: Sprite | null;
+  private readonly label: Text;
+  private symbol: SymbolId | null = null;
+  constructor(texture?: Texture) {
+    super();
+    const plate = new Graphics().roundRect(0,0,CELL_W,CELL_H,9).fill(0x221a1d).stroke({color:0x69533c,width:2})
+      .roundRect(7,7,CELL_W-14,CELL_H-14,5).stroke({color:0x49343a,width:1});
+    this.icon.position.set(CELL_W/2,62);
+    this.emblem = texture ? new Sprite(texture) : null;
+    if (this.emblem) {
+      this.emblem.anchor.set(.5); this.emblem.position.set(CELL_W/2,62);
+      this.emblem.width=76; this.emblem.height=76; this.emblem.visible=false;
+    }
+    this.label = new Text({text:'',style:{fontFamily:'Arial',fontWeight:'700',fontSize:30,fill:GOLD,letterSpacing:1}});
+    this.label.anchor.set(.5); this.label.position.set(CELL_W/2,122);
+    this.addChild(plate,this.icon);
+    if (this.emblem) this.addChild(this.emblem);
+    this.addChild(this.label);
+  }
+  setSymbol(id: SymbolId): void {
+    if (this.symbol === id) return;
+    this.symbol = id;
+    const useTexture = id === 'SEAL' && this.emblem !== null;
+    this.icon.visible = !useTexture;
+    if (this.emblem) this.emblem.visible = useTexture;
+    if (!useTexture) drawIcon(this.icon,id);
+    this.label.text=id;
+    this.label.scale.set(1);
+    const width=this.label.width;
+    if (width > CELL_W-20) this.label.scale.set((CELL_W-20)/width);
+  }
+}
