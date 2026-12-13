@@ -1,4 +1,4 @@
-# Technical design — 0.2.6
+# Technical design — 0.3.0
 
 The DOM shell owns accessible controls and status. PixiJS owns a fixed 1000 × 760 logical scene rendered into a dynamically sized canvas with aspect-preserving stage transforms.
 
@@ -40,4 +40,7 @@ Native buttons, a disclosure-based settings panel and checkboxes support keyboar
 ## Read-only showcase service
 ShowcaseSource defines the asynchronous chapter contract. The default transport returns local authored editorial data; it does not contact a server. Responses are validated and copied into frozen structures. The player permits only one pending or active chapter, commits its cursor on completion, and leaves the cursor unchanged on failure or cancellation. Scene-owned abort signals prevent stale responses from mutating disposed scenes. Existing retry and reduced-motion handling remain in place. The transport interface allows later integration with a read-only content source without altering rendering. No payment, account, random outcome or reward endpoints exist.
 
-Next: Phase 3 — visual identity and art direction.
+## Design system
+Semantic CSS tokens and Pixi RGB colors share a tested palette. Existing layout, settings, and authored preview behavior are retained. The art-direction document specifies provisional palette, typography, compositions and asset targets; imagery and final wordmark remain pending. Contrast tests apply to selected solid color pairs, not rendered screenshots.
+
+Next: v0.3.1 original wordmark and typography.

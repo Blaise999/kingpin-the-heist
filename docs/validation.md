@@ -84,3 +84,8 @@ Unexpected executable additions were observed at the branch head and the corresp
 - v0.2.4 CI run 49075614231 passed. v0.2.5 CI run 49075768128 failed because src/ui/controls.ts was omitted from its commit tree. Restored the exact previous control implementation.
 - Added ten tests covering typed payloads, immutability, invalid data, cancellation, failures, exclusive requests, cursor integrity and final alignment. New CI pending.
 - Runtime checks: disposal during request, retry, preferences, fullscreen, reduced motion, mobile and desktop rendering. Lockfile and owner-side security review remain open. No deployment.
+
+## v0.3.0 design system
+- v0.2.6 CI run 49076031205 passed type checking, but Node strip-only mode rejected the PreferenceStore constructor parameter property. Replaced it with an explicit field and assignment without changing behavior. All other 68 tests passed; the eight preference tests did not run in that revision.
+- Added six design-system tests for token parity, solid color contrast and RGB validity. Total expected tests: 82. New CI pending.
+- Verify typography, contrast over actual background, settings and safe areas on phone/desktop; final artwork and device QA remain pending. Dependency lockfile and owner security review remain open. No deployment.

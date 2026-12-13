@@ -1,3 +1,4 @@
+import { PALETTE } from '../design/palette';
 import { Container, Graphics, type Texture } from 'pixi.js';
 import { COLS, ROWS, assertFrame, type DisplayFrame } from '../services/fixtures';
 import { CELL_W, CELL_H, GAP, gridExtent } from './geometry';
@@ -12,9 +13,9 @@ export class ReelGrid extends Container {
   constructor(texture?: Texture) {
     super();
     this.addChild(new Graphics().roundRect(-14,-14,this.gridWidth+28,this.gridHeight+28,18)
-      .fill(0x181215).stroke({color:0xb8965c,width:2}));
+      .fill(PALETTE.frame).stroke({color:PALETTE.gilt,width:2}));
     for(let col=0;col<COLS;col++){
-      const well=new Graphics().roundRect(0,0,CELL_W,this.gridHeight,7).fill(0x100d0e);
+      const well=new Graphics().roundRect(0,0,CELL_W,this.gridHeight,7).fill(PALETTE.obsidian);
       const view=new ReelView(texture);
       well.x=view.x=col*(CELL_W+GAP);
       this.addChild(well,view);

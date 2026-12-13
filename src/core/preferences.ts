@@ -22,7 +22,8 @@ export function writePreferences(p:Preferences,storage?:StoragePort):boolean{
 export class PreferenceStore{
  private value:Preferences;
  private listeners=new Set<(p:Preferences)=>void>();
- constructor(private readonly storage?:StoragePort){this.value=readPreferences(storage);}
+ private readonly storage:StoragePort|undefined;
+ constructor(storage?:StoragePort){this.storage=storage;this.value=readPreferences(storage);}
  get snapshot():Preferences{return this.value;}
  update(patch:Partial<Preferences>):boolean{
   this.value=Object.freeze({reduceMotion:typeof patch.reduceMotion==='boolean'?patch.reduceMotion:this.value.reduceMotion,muted:typeof patch.muted==='boolean'?patch.muted:this.value.muted});

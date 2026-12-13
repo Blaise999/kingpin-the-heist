@@ -35,5 +35,9 @@ Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfir
 - v0.2.3: independent neutral symbol presentation, resettable pooled tiles, emblem replacement interface and eight tests implemented; CI passed (49075428897); runtime verification pending.
 - v0.2.4: three-chapter authored storyboard and presentation orchestration implemented; six storyboard tests added; CI passed (49075614231); runtime verification pending.
 - v0.2.5: responsive settings, persistent preferences, reduced-motion override, native fullscreen and eight preference tests implemented; CI failed due to missing controls module, restored in v0.2.6.
-- v0.2.6: validated asynchronous read-only local content service, cancellable player integration, restored controls and ten new tests; CI/runtime verification pending.
-- Phase 2 implementation complete; validation debt remains. Next: v0.3.0 visual identity and design system.
+- v0.2.6: validated asynchronous read-only local content service, cancellable player integration, restored controls and ten new tests; type check passed, preference test suite blocked by strip-only syntax, corrected in v0.3.0.
+- Phase 2 implementation complete; validation debt remains. Phase 3 implementation begins below.
+
+## Phase 3 checkpoint
+- v0.3.0: semantic color tokens, renderer palette, provisional typography and art direction, interface styling, six new tests and preference syntax correction committed; CI and browser verification pending.
+- v0.3.1: next — original wordmark and typography.
