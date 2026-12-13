@@ -24,3 +24,6 @@ No production deployment until v1.0.0.
 - Phase 1 implementation complete; validation debt remains. Next: v0.2.0 reel visual component refinement.
 
 The project is a non-monetary visual demonstration with authored preview sequences and no wagering, deposits, prizes or real-money integration.
+
+## Security checkpoint
+Phase 2 is on hold pending verification of the restored v0.1.5 baseline and owner-side security review. The next feature milestone remains v0.2.0.

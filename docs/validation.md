@@ -44,3 +44,6 @@ v0.1.2 implementation proceeds following the successful CI build; lockfile and b
 - State transition tests added for ordered boot, duplicate preview rejection, retry, stale events, monotonic progress, terminal disposal, subscription cleanup and preview recovery.
 - v0.1.5 CI pending; browser smoke tests and lockfile commit remain outstanding.
 - Runtime: verify loader, retry, control state and disposal on phone and desktop, including failed asset load and navigation during preview. No deployment.
+
+## Security checkpoint
+Unexpected executable additions were observed at the branch head and the corresponding CI run failed type checking. The working tree is restored to the previously recorded v0.1.5 source baseline, with checkout credential persistence disabled. A new clean CI result and owner-side account/device security review are required before advancing. Do not execute or deploy the suspect revision. Historical commits are retained for investigation.
