@@ -15,3 +15,6 @@ Ten original editable transparent SVG masters in symbols/. No third-party assets
 
 ## Character artwork v0.3.4
 `characters/mastermind.webp`: AI-assisted original portrait concept generated with bespoke project art direction. 1086 × 1448, transparent WebP, 206,992 bytes, full source aspect and dimensions. SHA-256: `72685322aad57c82be8577fa50e097ba484599041fb8b7367ec7e2177301bc79`. No external runtime request, third-party stock or named likeness was intended. The generated PNG is the concept source; the WebP is the repository runtime asset. It is a single cutout, not a layered animation rig. Use in HTML outside Pixi until Phase 4 character integration.
+
+## Character artwork v0.3.5
+`characters/architect.svg`: original editable vector concept, transparent 1086 × 1448 display dimensions, 540 × 720 viewBox. Separate named groups for body, neck, face, hair and accessories; no external resources. Not a rig or photorealistic portrait. Final style matching and visual review pending.

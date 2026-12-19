@@ -20,7 +20,7 @@ test('portrait is local, dimensioned, accessible and outside the reel/control se
  const figure=html.match(/<figure class="character-study">([\s\S]*?)<\/figure>/);
  assert.ok(figure);
  assert.ok(html.indexOf(figure[0])>html.indexOf('id="control-notice"'));
- assert.match(html,/<\/section>\s*<figure class="character-study">/);
+ assert.match(html,/<\/section>\s*<div class="character-gallery"[^>]*>\s*<figure class="character-study">/);
  assert.match(figure[1],/src="%BASE_URL%assets\/characters\/mastermind\.webp"/);
  assert.match(figure[1],/width="1086" height="1448" alt="[^"]+"/);
  assert.match(figure[1],/<figcaption>The Mastermind<\/figcaption>/);
@@ -31,4 +31,25 @@ test('desktop artwork has an independent grid area and compact landscape preserv
  assert.match(css,/\.character-study\{grid-area:character/);
  assert.match(css,/@media\(orientation:landscape\) and \(max-height:540px\)\{\.character-study\{display:none\}\}/);
  assert.doesNotMatch(css,/\.character-study\s*\{[^}]*position:\s*(?:fixed|absolute)/);
+});
+
+test('Architect is a local transparent editable vector with separate artwork groups',()=>{
+ const svg=read('public/assets/characters/architect.svg').toString();
+ assert.match(svg,/<svg[^>]*width="1086" height="1448" viewBox="0 0 540 720"/);
+ assert.doesNotMatch(svg,/<(?:script|image|foreignObject|rect)\b|\b(?:href|onload)\s*=/i);
+ for(const id of ['hair-back','body','neck','face','hair-front','accessories']) assert.match(svg,new RegExp('<g id="'+id+'"'));
+ assert.ok(Buffer.byteLength(svg)<20000);
+});
+test('both portraits are local, dimensioned and placed after the presentation',()=>{
+ const html=read('index.html').toString();
+ const gallery=html.match(/<div class="character-gallery"[^>]*>([\s\S]*?)<\/div>/);
+ assert.ok(gallery); assert.ok(html.indexOf(gallery[0])>html.indexOf('id="control-notice"'));
+ assert.equal((gallery[1].match(/<figure /g)||[]).length,2);
+ assert.match(gallery[1],/src="%BASE_URL%assets\/characters\/architect\.svg" width="1086" height="1448" alt="[^"]+"/);
+ assert.match(gallery[1],/<figcaption>The Architect<\/figcaption>/);
+});
+test('character gallery uses bounded columns and is hidden in compact landscape',()=>{
+ const css=read('src/style.css').toString();
+ assert.match(css,/\.character-gallery\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+ assert.match(css,/@media\(orientation:landscape\) and \(max-height:540px\)\{\.character-gallery\{display:none\}\}/);
 });

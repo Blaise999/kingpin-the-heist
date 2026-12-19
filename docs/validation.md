@@ -117,3 +117,7 @@ Unexpected executable additions were observed at the branch head and the corresp
 - Locked install baseline CI run 50498139046 passed. The restored startup and locked dependency safeguards are unchanged; only the project version in package and lock metadata changes.
 - Three structural tests check WebP validity, dimensions/alpha, size budget and placement outside the rendering/control section. New CI pending.
 - Confirm portrait edge quality and readability against the dark backdrop at actual mobile and desktop sizes, portrait ordering, compact-landscape control access, loading and failed-image behavior. The static cutout is not rigged. Browser/physical-device checks and owner-side account/device review are still required; no deployment.
+
+## v0.3.5 Architect concept
+- v0.3.4 CI run 50511794996 passed. Three new structural tests cover the vector, gallery references and responsive CSS. New CI pending.
+- Verify both portraits on actual desktop and portrait phones, caption wrapping, compact landscape, failed image behavior and visual consistency. Vector/raster style matching and character rigging remain open. Owner-side security review remains unconfirmed. No deployment.

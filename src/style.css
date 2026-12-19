@@ -121,3 +121,11 @@ header,footer,.machine-header,.loader-kicker,.controls small{font-family:var(--k
   .character-study img{height:clamp(165px,32svh,340px);max-height:none}
 }
 @media(orientation:landscape) and (max-height:540px){.character-study{display:none}}
+
+/* Two character studies share the editorial column; no overlay or extra canvas. */
+.character-gallery{width:min(100%,520px);min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.character-gallery .character-study{width:100%;margin:0;max-width:none}
+.character-gallery img{height:clamp(120px,36vw,260px);max-height:none}
+.character-gallery figcaption{font-size:clamp(9px,2.5vw,12px);letter-spacing:.08em}
+@media(min-width:1050px) and (min-height:550px){.character-gallery{grid-area:character;align-self:start;justify-self:start}.character-gallery .character-study{grid-area:auto}.character-gallery img{height:clamp(130px,27svh,300px)}}
+@media(orientation:landscape) and (max-height:540px){.character-gallery{display:none}}
