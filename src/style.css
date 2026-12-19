@@ -108,3 +108,16 @@ header,footer,.machine-header,.loader-kicker,.controls small{font-family:var(--k
 @media(orientation:portrait){.environment img{object-position:50% 28%}.environment::after{background:linear-gradient(180deg,#100d0e58 0%,#100d0e7a 28%,#100d0ec9 58%,#100d0ef5 100%)}}
 @media(orientation:landscape) and (max-height:540px){.environment img{object-position:70% center}.environment::after{background:linear-gradient(90deg,#100d0ed9,#100d0e60 55%,#100d0e42)}}
 @media(forced-colors:active){.environment{display:none}}
+
+/* Character study: independent editorial layer, never covers the reels or controls. */
+.character-study{margin:8px 0 0;min-width:0;width:min(100%,260px);display:flex;flex-direction:column;align-items:center;gap:9px}
+.character-study img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;object-position:center bottom}
+.character-study figcaption{font:600 12px/1.5 var(--kp-meta-font);letter-spacing:.18em;text-transform:uppercase;color:var(--kp-champagne);text-align:center}
+@media(min-width:1050px) and (min-height:550px){
+  .experience{grid-template-areas:"title machine" "character machine";grid-template-rows:auto auto;row-gap:12px}
+  .title{grid-area:title;align-self:end}
+  .machine{grid-area:machine;align-self:center}
+  .character-study{grid-area:character;align-self:start;justify-self:start;width:100%;max-width:350px;margin:0}
+  .character-study img{height:clamp(165px,32svh,340px);max-height:none}
+}
+@media(orientation:landscape) and (max-height:540px){.character-study{display:none}}

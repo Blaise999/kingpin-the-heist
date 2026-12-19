@@ -12,3 +12,6 @@ Two original, self-contained architectural SVG compositions (landscape and portr
 
 ## Collectible artwork v0.3.3
 Ten original editable transparent SVG masters in symbols/. No third-party assets or remote resources. The seal incorporates the original K. Runtime textures remain bundle-owned, and procedural fallbacks remain available. Atlas optimization is future work.
+
+## Character artwork v0.3.4
+`characters/mastermind.webp`: AI-assisted original portrait concept generated with bespoke project art direction. 1086 × 1448, transparent WebP, 206,992 bytes, full source aspect and dimensions. SHA-256: `72685322aad57c82be8577fa50e097ba484599041fb8b7367ec7e2177301bc79`. No external runtime request, third-party stock or named likeness was intended. The generated PNG is the concept source; the WebP is the repository runtime asset. It is a single cutout, not a layered animation rig. Use in HTML outside Pixi until Phase 4 character integration.

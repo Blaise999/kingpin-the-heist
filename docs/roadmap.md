@@ -43,8 +43,9 @@ Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfir
 - v0.3.1: original machined path wordmark, derived initial, typography hierarchy, favicon/loader/scene seal integration and four tests committed; CI passed (49076465510); runtime verification pending.
 - v0.3.2: two original architectural SVG environment compositions, responsive picture integration, contrast scrims and four tests committed; CI passed (49076647692); visual refinement and runtime verification pending.
 - v0.3.3: ten original vector object illustrations, shared texture integration, fallbacks and four tests committed; visual review and CI pending.
-- v0.3.4: next — mastermind character artwork.
+- v0.3.4: original art-directed Mastermind portrait, alpha WebP and responsive editorial preview; three structural tests. Animation rigging and browser QA pending.
+- v0.3.5: next — female accomplice character artwork.
 
 - Security remediation checkpoint: restore v0.3.3 safe startup path before v0.3.4 character work. CI and account/device review pending.
 
-- Security remediation CI passed (50497983455); dependency lockfile recovered and committed. Locked CI verification pending; account/device review and browser QA still required before release.
+- Security remediation CI passed (50497983455); dependency lockfile recovered and committed. Locked CI passed (50498139046); account/device review and browser QA still required before release.

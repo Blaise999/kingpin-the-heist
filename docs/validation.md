@@ -112,3 +112,8 @@ Unexpected executable additions were observed at the branch head and the corresp
 - Validation remains pending for the cleaned revision. Account/device and credential review, dependency lockfile, browser QA, and release approval remain open. Do not run historical contaminated revisions or deploy.
 
 - Remediation CI run 50497983455 passed startup checks, install, TypeScript, unit tests, production build, output and high-severity dependency audit. Lockfile recovered from artifact 17313846693; ZIP SHA-256 matched the artifact digest. CI now requires npm ci with scripts disabled; new run pending. Account/device review and browser QA remain unverified.
+
+## v0.3.4 Mastermind portrait
+- Locked install baseline CI run 50498139046 passed. The restored startup and locked dependency safeguards are unchanged; only the project version in package and lock metadata changes.
+- Three structural tests check WebP validity, dimensions/alpha, size budget and placement outside the rendering/control section. New CI pending.
+- Confirm portrait edge quality and readability against the dark backdrop at actual mobile and desktop sizes, portrait ordering, compact-landscape control access, loading and failed-image behavior. The static cutout is not rigged. Browser/physical-device checks and owner-side account/device review are still required; no deployment.
