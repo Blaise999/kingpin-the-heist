@@ -104,3 +104,9 @@ Unexpected executable additions were observed at the branch head and the corresp
 - v0.3.2 CI 49076647692 passed.
 - Four structural tests cover symbol completeness, master dimensions, local dependencies and lookup integration. New CI pending.
 - Check alpha edges, small-size readability, texture loading/fallback, caption clearance, repeated previews and mobile memory in browsers. Final raster refinement, atlas optimization, lockfile and owner security review remain open. No deployment.
+
+
+## Security remediation checkpoint — v0.3.3
+- Static inspection found unexpected obfuscated executable code in `init` and appended to `src/main.ts`. Both payloads were removed without execution; development and build scripts were restored to their v0.3.2 forms, and the unrelated dotenv/node-fetch dependencies were removed.
+- CI now runs startup integrity tests before dependency installation and disables dependency lifecycle scripts. This is a targeted integrity check, not a comprehensive malware scan.
+- Validation remains pending for the cleaned revision. Account/device and credential review, dependency lockfile, browser QA, and release approval remain open. Do not run historical contaminated revisions or deploy.

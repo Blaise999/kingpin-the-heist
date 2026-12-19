@@ -44,3 +44,5 @@ Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfir
 - v0.3.2: two original architectural SVG environment compositions, responsive picture integration, contrast scrims and four tests committed; CI passed (49076647692); visual refinement and runtime verification pending.
 - v0.3.3: ten original vector object illustrations, shared texture integration, fallbacks and four tests committed; visual review and CI pending.
 - v0.3.4: next — mastermind character artwork.
+
+- Security remediation checkpoint: restore v0.3.3 safe startup path before v0.3.4 character work. CI and account/device review pending.
