@@ -136,3 +136,8 @@ Unexpected executable additions were observed at the branch head and the corresp
 ## v0.4.0 Desktop composition
 - v0.3.7 CI 50515996456 passed. Added a dedicated, local composition stylesheet and replaced the nested gallery with independent semantic figure siblings. Five new structural tests and updated portrait integration checks. New CI pending.
 - Review at 1050×550, 1280×700, 1366×768, 1440×900 and large desktop with DPR 1/2: compare title legibility, portrait proportions and spacing, reel area, visible controls, footer and page scrolling. Check keyboard order, opened settings height, retry/loading, fullscreen, 320px portrait and short landscape. Browser/physical-device visual testing and measured performance are outstanding; account/device security review remains open. No deployment.
+
+
+## v0.4.1 Portrait phone composition
+- v0.4.0 CI 50516485508 passed. Added isolated portrait CSS loaded after hardware/composition; existing art, renderer, controls, viewport ratio and dependency versions unchanged. Six new structural tests cover portrait breakpoint isolation, four-edge safe areas and zoom, mobile grid/compact trim, native control target heights, retry overflow, and fullscreen scroll. New CI pending.
+- On actual devices, check 320×568, 360×640, 375×667, 390×844 and 430×932, notched and non-notched, browser chrome expanded/collapsed, increased text size and pinch zoom. Check status wrapping, Preview/Retry targets, focused controls, settings expansion/reset, view aspect and fullscreen entry/exit. Rotate while loading and previewing. No real-device or browser rendering validation was performed in this milestone; account/device security review remains open. No deployment.

@@ -55,5 +55,6 @@ Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfir
 
 
 ## Phase 4 checkpoint
-- v0.4.0: cinematic desktop stage with a centered cabinet and independent flanking portraits on wide displays, compact editorial grid on smaller desktops, height-aware width and preserved mobile/fullscreen flow. Five new structural tests; CI and visual/device QA pending.
-- v0.4.1: next — portrait phone layout and safe-area refinement.
+- v0.4.0: cinematic desktop stage with a centered cabinet and independent flanking portraits on wide displays, compact editorial grid on smaller desktops, height-aware width and preserved mobile/fullscreen flow. Five new structural tests; CI passed (50516485508), visual/device QA pending.
+- v0.4.1: dedicated portrait layout for up to 767 CSS pixels, 56px primary target, four-edge safe-area spacing, resilient loading/settings/fullscreen overflow and 320–360px trim. Six new structural tests; CI and physical-device QA pending.
+- v0.4.2: next — compact landscape layout and rotation behavior.

@@ -1,6 +1,7 @@
 import './style.css';
 import './design/hardware.css';
 import './design/composition.css';
+import './design/portrait.css';
 import { AppState } from './core/AppState';
 import { ViewportController } from './core/ViewportController';
 import { Engine } from './core/Engine';
