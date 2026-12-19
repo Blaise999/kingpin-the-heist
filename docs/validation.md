@@ -121,3 +121,7 @@ Unexpected executable additions were observed at the branch head and the corresp
 ## v0.3.5 Architect concept
 - v0.3.4 CI run 50511794996 passed. Three new structural tests cover the vector, gallery references and responsive CSS. New CI pending.
 - Verify both portraits on actual desktop and portrait phones, caption wrapping, compact landscape, failed image behavior and visual consistency. Vector/raster style matching and character rigging remain open. Owner-side security review remains unconfirmed. No deployment.
+
+## v0.3.6 Machined interface
+- v0.3.5 CI run 50512586999 passed. New structural tests check local CSS art, layer/inset alignment, native accessibility and lifecycle synchronization, compact layout and unchanged lock versions. New CI pending.
+- Verify control focus and state contrast against rendered gradients, loader/viewport alignment during resize, fullscreen, forced colors, 320px portrait and compact landscape. No visual browser verification or GPU benchmark yet. Character style matching, rigging and owner-side security review remain open. No deployment.

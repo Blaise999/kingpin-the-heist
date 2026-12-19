@@ -1,4 +1,4 @@
-# KINGPIN: The Heist — Art direction v0.3.4
+# KINGPIN: The Heist — Art direction v0.3.6
 
 ## Creative concept
 A luxury crime-thriller editorial showcase: private vault, midnight burgundy, blackened steel, aged brass, champagne highlights. Restrained rather than neon. Objects are photographed like artifacts in a premium watch advertisement. Original identity; no copied studio logos, characters or licensed brand marks.
@@ -45,3 +45,8 @@ The portrait is an AI-assisted original concept directed specifically for this p
 
 ## Character 02 — The Architect
 A composed technical strategist with a sculpted dark bob, angular brass glasses, geometric lapel pin and burgundy tailored coat. Her silhouette and palette complement the Mastermind without duplicating his jawpiece. This milestone uses an original hand-authored transparent SVG concept with independent hair, face, neck, body and accessory groups. It is intentionally stylized, not a matching painted raster portrait; a consistent final rendering style remains an art review gate. The groups are not a skeletal rig. Both portraits appear in a two-column editorial gallery outside the reel controls, hidden in short landscape.
+
+## Vault interface — Machined instrument housing
+Treat the preview as a precision instrument in the vault: dark brushed steel housing, four countersunk brass fasteners (desktop only), warm bevel around black glass and a recessed instrument deck. The preview button uses three stop brass shading, a bevel shadow and an original cutout play cue. Its hover, pressed, disabled and focus states are intentional. The renderer status includes a small indicator driven by the same lifecycle state as its existing accessible text; color is supplementary. Remove redundant studio-study metadata, the duplicate loader label and decorative title copy. The original identity and symbol art are unchanged.
+
+All interface artwork is directly authored CSS in `src/design/hardware.css`, imported after the primary stylesheet; no raster assets, external references, overlays, extra GPU textures or animations. The bezel's reserved padding and matching loader inset preserve the viewport and controls. Narrow and short landscape layouts reduce trim thickness; forced-colors uses system colors and retains text/state and focus indicators. Actual rendering and device verification remain open.

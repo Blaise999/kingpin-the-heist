@@ -18,3 +18,6 @@ Ten original editable transparent SVG masters in symbols/. No third-party assets
 
 ## Character artwork v0.3.5
 `characters/architect.svg`: original editable vector concept, transparent 1086 × 1448 display dimensions, 540 × 720 viewBox. Separate named groups for body, neck, face, hair and accessories; no external resources. Not a rig or photorealistic portrait. Final style matching and visual review pending.
+
+## Interface artwork v0.3.6
+The machined housing, metal fasteners, bezel, control surface and play cue are CSS artwork in `src/design/hardware.css`, not raster textures. They are local, resolution-independent and do not add Pixi textures. All existing controls remain native and the established canvas aspect ratio is unchanged.

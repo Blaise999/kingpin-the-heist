@@ -1,4 +1,5 @@
 import './style.css';
+import './design/hardware.css';
 import { AppState } from './core/AppState';
 import { ViewportController } from './core/ViewportController';
 import { Engine } from './core/Engine';

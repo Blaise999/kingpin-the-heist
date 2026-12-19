@@ -1,0 +1,114 @@
+/* v0.3.6 — Cut from the vault's materials, not a second logo.
+   Gradients describe actual surfaces: steel grain, bevel, brass edge and inset glass.
+   No external art, filters, animation, overlays or additional texture allocation. */
+.machine{
+  --kp-bezel-width:7px;
+  --kp-metal-top:#35282a;
+  --kp-metal-bottom:#191418;
+  --kp-metal-seam:#9e8054;
+  --kp-metal-shadow:#251a17;
+  border:1px solid var(--kp-metal-seam);
+  border-radius:10px;
+  padding:12px;
+  background:
+    radial-gradient(circle at 12px 12px,#20181a 0 1px,#997a50 1.5px 3px,#2b1e1d 3.5px 4px,transparent 4.5px),
+    radial-gradient(circle at calc(100% - 12px) 12px,#20181a 0 1px,#997a50 1.5px 3px,#2b1e1d 3.5px 4px,transparent 4.5px),
+    radial-gradient(circle at 12px calc(100% - 12px),#20181a 0 1px,#997a50 1.5px 3px,#2b1e1d 3.5px 4px,transparent 4.5px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#20181a 0 1px,#997a50 1.5px 3px,#2b1e1d 3.5px 4px,transparent 4.5px),
+    repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 4px),
+    linear-gradient(145deg,var(--kp-metal-top),var(--kp-metal-bottom) 50%,#2e2025);
+  box-shadow:0 22px 60px #0009,inset 0 1px 0 #d0b58466,inset 0 -2px 0 #0a0809;
+}
+.machine-header{
+  padding:7px 10px 12px;
+  font-weight:600;
+  color:var(--kp-ivory);
+  letter-spacing:.08em;
+}
+.machine-header span:last-child{color:var(--kp-muted);font-weight:400;white-space:nowrap}
+.viewport-wrap{
+  padding:var(--kp-bezel-width);
+  outline:none;
+  border:1px solid #987b52;
+  border-radius:4px;
+  background:
+    linear-gradient(135deg,#bf9c66 0%,#69533c 25%,#33282a 51%,#856943 78%,#4c3630 100%);
+  box-shadow:inset 0 1px 0 #e2c69499,inset 0 -1px 0 #20151a,0 2px 8px #0008;
+}
+#viewport{
+  outline:1px solid #100b0d;
+  box-shadow:inset 0 0 8px #000a;
+}
+.loader{inset:var(--kp-bezel-width)}
+/* Recessed instrument deck; labels and controls use the existing native elements. */
+.controls{
+  margin:12px 0 0;
+  padding:10px;
+  border:1px solid var(--kp-rule);
+  border-top-color:var(--kp-metal-seam);
+  background:linear-gradient(180deg,#100c0e,#21191c 40%,#1a1417);
+  box-shadow:inset 0 2px 3px #0007;
+  border-radius:4px;
+}
+.controls small{letter-spacing:.09em}
+#status{display:flex;align-items:center;gap:7px;color:var(--kp-ivory);line-height:1.3;font-weight:650}
+#status::before{
+  content:"";
+  flex:none;width:7px;height:7px;border-radius:50%;
+  background:#aa8454;
+  box-shadow:0 0 0 2px #100d0e,0 0 0 3px #69533c;
+}
+#status[data-phase="ready"]::before{background:#98c7a7}
+#status[data-phase="previewing"]::before,#status[data-phase="loading"]::before{background:#e2c694}
+#status[data-phase="failed"]::before{background:#ed9f8b}
+#status[data-phase="disposed"]::before{background:#8d8076}
+#preview{
+  display:inline-flex;align-items:center;justify-content:center;gap:16px;
+  border:1px solid #efe0b8;border-bottom-color:#8d6d41;border-right-color:#ad8d58;
+  border-radius:4px;
+  background:linear-gradient(180deg,#e2c694,#d3b47b 52%,#b8965c);
+  box-shadow:inset 0 1px 0 #fff5,inset 0 -3px 0 #876639,0 3px 0 #0c090b;
+  color:var(--kp-obsidian);
+  white-space:normal;
+}
+#preview::after{
+  content:"";flex:none;width:10px;height:13px;
+  background:currentColor;clip-path:polygon(12% 0,100% 50%,12% 100%);
+}
+@media(hover:hover){#preview:not(:disabled):hover{background:linear-gradient(180deg,#f0d9ad,#e2c694 55%,#c7a86f)}}
+#preview:not(:disabled):active{background:var(--kp-gilt);box-shadow:inset 0 2px 4px #72552c,0 1px 0 #0c090b}
+#preview:disabled{opacity:1;background:#3b302a;color:var(--kp-muted);border-color:var(--kp-edge);box-shadow:inset 0 1px 2px #0008}
+.utility-bar{padding:8px 0 0}
+.secondary,.settings summary{
+  background:linear-gradient(180deg,#302428,var(--kp-raised) 40%,#1c1619);
+  border-color:var(--kp-edge);
+  box-shadow:inset 0 1px 0 #ffffff12,0 2px 0 #100d0e;
+  border-radius:4px;
+}
+.secondary:not(:disabled):active,.settings summary:active{box-shadow:inset 0 2px 3px #0008}
+.loader progress{height:8px;border:1px solid var(--kp-edge);background:var(--kp-track)}
+.loader progress::-webkit-progress-value{background:linear-gradient(90deg,var(--kp-gilt),var(--kp-champagne))}
+.loader progress::-moz-progress-bar{background:linear-gradient(90deg,var(--kp-gilt),var(--kp-champagne))}
+#presentation:fullscreen{border-radius:0;background:var(--kp-canvas)}
+@media(max-width:600px){
+  .machine{--kp-bezel-width:4px;padding:8px;border-radius:7px;background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(145deg,var(--kp-metal-top),var(--kp-metal-bottom))}
+  .machine-header{padding:4px 3px 9px}
+  .controls{margin-top:8px;padding:8px}
+  #preview{width:100%}
+}
+@media(orientation:landscape) and (max-height:540px){
+  .machine{--kp-bezel-width:3px;padding:5px;background:linear-gradient(145deg,var(--kp-metal-top),var(--kp-metal-bottom))}
+  .machine-header{padding:2px 3px 5px}
+  .controls{margin-top:5px;padding:4px}
+  #preview{width:auto;gap:8px}
+}
+@media(forced-colors:active){
+  .machine,.viewport-wrap,.controls,.secondary,.settings summary,#preview,#preview:disabled,#presentation:fullscreen{
+    background:Canvas;color:CanvasText;border-color:ButtonText;box-shadow:none;
+  }
+  #viewport{outline-color:CanvasText;box-shadow:none}
+  .machine-header,.machine-header span:last-child,#status{color:CanvasText}
+  #status::before,#preview::after{display:none}
+  #preview:disabled{color:GrayText;border-color:GrayText}
+  #preview:focus-visible,.secondary:focus-visible,.settings summary:focus-visible{outline-color:Highlight}
+}
