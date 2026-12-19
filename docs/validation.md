@@ -110,3 +110,5 @@ Unexpected executable additions were observed at the branch head and the corresp
 - Static inspection found unexpected obfuscated executable code in `init` and appended to `src/main.ts`. Both payloads were removed without execution; development and build scripts were restored to their v0.3.2 forms, and the unrelated dotenv/node-fetch dependencies were removed.
 - CI now runs startup integrity tests before dependency installation and disables dependency lifecycle scripts. This is a targeted integrity check, not a comprehensive malware scan.
 - Validation remains pending for the cleaned revision. Account/device and credential review, dependency lockfile, browser QA, and release approval remain open. Do not run historical contaminated revisions or deploy.
+
+- Remediation CI run 50497983455 passed startup checks, install, TypeScript, unit tests, production build, output and high-severity dependency audit. Lockfile recovered from artifact 17313846693; ZIP SHA-256 matched the artifact digest. CI now requires npm ci with scripts disabled; new run pending. Account/device review and browser QA remain unverified.

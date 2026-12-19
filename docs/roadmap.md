@@ -46,3 +46,5 @@ Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfir
 - v0.3.4: next — mastermind character artwork.
 
 - Security remediation checkpoint: restore v0.3.3 safe startup path before v0.3.4 character work. CI and account/device review pending.
+
+- Security remediation CI passed (50497983455); dependency lockfile recovered and committed. Locked CI verification pending; account/device review and browser QA still required before release.
