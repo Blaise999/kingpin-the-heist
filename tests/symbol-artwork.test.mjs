@@ -9,10 +9,10 @@ test('every identity has a unique illustration',()=>{
  const arts=SYMBOLS.map(id=>readFileSync(new URL(id.toLowerCase()+'.svg',root),'utf8'));
  assert.equal(new Set(arts).size,10);
 });
-test('master artboards and local resources',()=>{
+test('runtime raster dimensions, unchanged master viewBox and local resources',()=>{
  for(const id of SYMBOLS){
   const svg=readFileSync(new URL(id.toLowerCase()+'.svg',root),'utf8');
-  assert.match(svg,/width="768" height="768" viewBox="0 0 240 240"/);
+  assert.match(svg,/width="256" height="256" viewBox="0 0 240 240"/);
   assert.doesNotMatch(svg,/<(?:script|foreignObject|image|text|filter|animate)\b|\bhref\s*=/i);
   for(const [,ref] of svg.matchAll(/url\(#([^)]*)\)/g))assert.ok(svg.includes('id="'+ref+'"'));
   assert.ok(Buffer.byteLength(svg)<16000);

@@ -125,3 +125,9 @@ Unexpected executable additions were observed at the branch head and the corresp
 ## v0.3.6 Machined interface
 - v0.3.5 CI run 50512586999 passed. New structural tests check local CSS art, layer/inset alignment, native accessibility and lifecycle synchronization, compact layout and unchanged lock versions. New CI pending.
 - Verify control focus and state contrast against rendered gradients, loader/viewport alignment during resize, fullscreen, forced colors, 320px portrait and compact landscape. No visual browser verification or GPU benchmark yet. Character style matching, rigging and owner-side security review remain open. No deployment.
+
+
+## v0.3.7 Texture and image budgets
+- v0.3.6 CI 50515339392 passed. Reduced collectible intrinsic dimensions to 256, increased fallback seal to 160, and centralized display sizing. All original image geometry, gradients, viewBoxes, portrait bytes and background art remain intact.
+- Five new structural budget tests cover exact runtime source dimensions, 3 MiB nominal base-level RGBA8 bundle ceiling, 2× display headroom with current viewport caps, 320 KiB shipped image ceiling, 16 KiB per background and separation from the GPU manifest. Expected source footprint: 2.60 MiB vs 22.56 MiB previously; this is not measured GPU usage or network/fps improvement. New CI pending.
+- Device validation: inspect fine engraved details and alpha edges at DPR 1 and 2, fullscreen, compact portrait/landscape; verify optional fallback sealing and repeated retry/disposal; profile renderer memory and actual frame times. Atlas, dynamic resolution benchmarking, character style matching and owner-side account/device review remain open. No deployment.

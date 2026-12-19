@@ -1,4 +1,5 @@
 import { PALETTE } from '../design/palette';
+import { ARTWORK_SIZING } from '../assets/artworkSizing';
 import { Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
 import type { SymbolId } from '../services/fixtures';
 import { CELL_W, CELL_H } from './geometry';
@@ -62,7 +63,7 @@ export class SymbolTile extends Container {
     this.emblemTexture=texture;
     this.emblem=new Sprite(texture ?? Texture.EMPTY);
     this.emblem.anchor.set(.5);
-    this.emblem.width=76;this.emblem.height=76;this.emblem.visible=false;
+    this.emblem.width=ARTWORK_SIZING.emblem.display;this.emblem.height=ARTWORK_SIZING.emblem.display;this.emblem.visible=false;
     this.art.addChild(this.icon,this.emblem);
     this.caption = new Text({text:'',style:{fontFamily:'Arial',fontWeight:'700',fontSize:30,fill:GOLD,letterSpacing:1}});
     this.caption.anchor.set(.5); this.caption.position.set(CELL_W/2,122);
@@ -85,7 +86,7 @@ export class SymbolTile extends Container {
     this.emblem.visible=!!texture;
     if(texture){
       this.emblem.texture=texture;
-      const size=original?108:76;
+      const size=original?ARTWORK_SIZING.collectible.display:ARTWORK_SIZING.emblem.display;
       this.emblem.width=size;this.emblem.height=size;
     }else{
       this.emblem.texture=Texture.EMPTY;
