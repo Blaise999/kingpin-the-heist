@@ -1,0 +1,66 @@
+/* v0.4.2 — Compact landscape presentation. Keep the canvas and controls
+   adjacent, with ordinary scrolling when height or text size demands it. */
+@media(orientation:landscape) and (max-height:540px){
+  .shell{
+    padding-top:max(8px,calc(env(safe-area-inset-top,0px) + 4px));
+    padding-bottom:max(8px,calc(env(safe-area-inset-bottom,0px) + 4px));
+    padding-left:max(10px,calc(env(safe-area-inset-left,0px) + 6px));
+    padding-right:max(10px,calc(env(safe-area-inset-right,0px) + 6px));
+  }
+  .experience{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"title" "machine";
+    align-content:start;gap:6px;padding:0 0 8px;
+  }
+  .title{width:min(100%,180px);text-align:center}
+  .title .brand-lockup{margin:0}
+  .brand-wordmark{width:100%;margin-inline:auto}
+  .title .brand-lockup span{margin:2px auto 0;padding:0;font-size:9px}
+  .machine{
+    display:grid;
+    grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+    grid-template-rows:auto auto auto 1fr;
+    grid-template-areas:"header header" "screen deck" "screen utilities" "screen notice";
+    align-items:start;gap:6px 10px;
+    max-width:900px;padding:7px;
+  }
+  .machine-header{grid-area:header;padding:2px 3px 3px;flex-wrap:wrap}
+  .viewport-wrap{grid-area:screen;width:100%;justify-self:center;
+    max-width:min(100%,max(250px,calc((100svh - 100px)*1.31579)))}
+  .controls{grid-area:deck;grid-template-columns:minmax(0,1fr);margin:0;padding:8px;gap:8px}
+  .controls>div{min-width:0}
+  #preview{width:100%;min-height:48px;font-size:14px;padding:9px 10px}
+  .utility-bar{grid-area:utilities;display:grid;grid-template-columns:minmax(0,1fr);padding:0;gap:6px}
+  .utility-bar .secondary,.settings summary{width:100%;min-height:44px;overflow-wrap:anywhere}
+  .settings[open],.utility-bar>button[hidden]+.settings{grid-column:1/-1}
+  .setting-row{min-height:44px;overflow-wrap:anywhere}
+  .control-notice{grid-area:notice;overflow-wrap:anywhere}
+  .loader{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;padding:6px}
+  .loader-inner{flex:none;width:min(100%,340px);margin:auto 0;min-width:0}
+  .loader h2,.loader #loader-detail{overflow-wrap:anywhere}
+  #retry{min-height:44px;white-space:normal}
+  footer{flex-wrap:wrap;gap:4px 10px}
+  #presentation:fullscreen{
+    display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+    align-content:start;align-items:start;justify-content:stretch;
+    overflow:auto;
+    padding-top:max(8px,calc(env(safe-area-inset-top,0px) + 4px));
+    padding-bottom:max(8px,calc(env(safe-area-inset-bottom,0px) + 4px));
+    padding-left:max(10px,calc(env(safe-area-inset-left,0px) + 6px));
+    padding-right:max(10px,calc(env(safe-area-inset-right,0px) + 6px));
+  }
+  #presentation:fullscreen>*{min-width:0;max-width:none}
+  #presentation:fullscreen .viewport-wrap{
+    max-width:min(100%,max(250px,calc((100svh - 52px)*1.31579)));
+  }
+}
+/* Very narrow landscape windows retain readable controls rather than
+   forcing a side-by-side cabinet into an unusably small column. */
+@media(orientation:landscape) and (max-height:540px) and (max-width:520px){
+  .machine,#presentation:fullscreen{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto;
+    grid-template-areas:"header" "screen" "deck" "utilities" "notice";
+  }
+  .viewport-wrap,#presentation:fullscreen .viewport-wrap{max-width:100%}
+}

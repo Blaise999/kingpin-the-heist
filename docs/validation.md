@@ -141,3 +141,7 @@ Unexpected executable additions were observed at the branch head and the corresp
 ## v0.4.1 Portrait phone composition
 - v0.4.0 CI 50516485508 passed. Added isolated portrait CSS loaded after hardware/composition; existing art, renderer, controls, viewport ratio and dependency versions unchanged. Six new structural tests cover portrait breakpoint isolation, four-edge safe areas and zoom, mobile grid/compact trim, native control target heights, retry overflow, and fullscreen scroll. New CI pending.
 - On actual devices, check 320×568, 360×640, 375×667, 390×844 and 430×932, notched and non-notched, browser chrome expanded/collapsed, increased text size and pinch zoom. Check status wrapping, Preview/Retry targets, focused controls, settings expansion/reset, view aspect and fullscreen entry/exit. Rotate while loading and previewing. No real-device or browser rendering validation was performed in this milestone; account/device security review remains open. No deployment.
+
+## v0.4.2 Landscape composition
+- v0.4.1 CI 50516935934 passed. Six new structural tests cover scoped layout, control separation, safe areas, narrow-window fallback, scroll and existing resize lifecycle. New CI pending.
+- Verify 568×320, 667×375, 844×390, 932×430 and narrow landscape windows on devices. Rotate during loading and preview, open settings, retry errors, enter/exit fullscreen, check canvas aspect ratio and touch targets. No actual browser/device test performed; owner security review remains open. No deployment.
