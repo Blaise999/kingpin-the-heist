@@ -5,7 +5,8 @@ body{margin:0;min-width:0;min-height:100vh;min-height:100svh;background:radial-g
 .shell{max-width:1440px;min-height:100svh;margin:auto;display:flex;flex-direction:column;padding:24px clamp(16px,4vw,56px);padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom));padding-left:max(clamp(16px,4vw,56px),env(safe-area-inset-left));padding-right:max(clamp(16px,4vw,56px),env(safe-area-inset-right))}
 header,footer,.machine-header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:10px;letter-spacing:1.4px;color:var(--kp-muted)}
 header{padding-bottom:14px;border-bottom:1px solid var(--kp-rule)}
-.experience{flex:1;display:grid;align-content:center;justify-items:center;gap:18px;min-width:0;padding:20px 0}
+.experience{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"title title" "machine machine" "mastermind architect";align-content:center;justify-items:center;gap:18px;min-width:0;padding:20px 0}
+.title{grid-area:title}.machine{grid-area:machine}
 .title{text-align:center;min-width:0}.title p{font-size:13px;color:var(--kp-muted);margin:8px 0}.title p:first-child{font-size:10px;letter-spacing:3.5px;color:var(--kp-gilt)}
 h1{font:700 clamp(38px,8vw,84px)/.92 var(--kp-display-font);letter-spacing:.045em;margin:12px 0;color:var(--kp-champagne)}
 h1 span{display:block;font:600 clamp(12px,2vw,20px)/1.6 var(--kp-ui-font);letter-spacing:.42em;margin-top:10px}
@@ -30,10 +31,6 @@ footer{margin-top:auto;line-height:1.5;padding-top:12px;border-top:1px solid var
 .loader progress::-webkit-progress-bar{background:var(--kp-track)}.loader progress::-webkit-progress-value{background:var(--kp-gilt)}.loader progress::-moz-progress-bar{background:var(--kp-gilt)}
 .loader #loader-detail{font-size:12px;color:var(--kp-muted);line-height:1.5;margin:12px 0}
 .loader button{margin-top:2px}
-@media(min-width:1050px) and (min-height:550px){
-  .experience{grid-template-columns:minmax(230px,.65fr) minmax(0,1.35fr);gap:clamp(24px,5vw,80px);align-items:center;justify-items:stretch}
-  .title{text-align:left}.title h1{font-size:clamp(46px,5.4vw,82px)}.machine{justify-self:center;max-width:min(760px,calc((100svh - 175px)*1.31579))}
-}
 @media(max-width:600px){
   .shell{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
   header,.machine-header,footer{font-size:9px;letter-spacing:.7px;gap:6px}
@@ -47,7 +44,7 @@ footer{margin-top:auto;line-height:1.5;padding-top:12px;border-top:1px solid var
 @media(orientation:landscape) and (max-height:540px){
   .shell{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:max(7px,env(safe-area-inset-bottom));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
   header{padding-bottom:5px}header,footer,.machine-header{font-size:9px;letter-spacing:.6px}footer{padding-top:5px}
-  .experience{grid-template-columns:minmax(105px,.6fr) minmax(0,1.4fr);gap:12px;align-items:center;padding:8px 0}
+  .experience{grid-template-columns:minmax(105px,.6fr) minmax(0,1.4fr);grid-template-areas:"title machine";gap:12px;align-items:center;padding:8px 0}
   .title{text-align:left}.title h1{font-size:clamp(26px,5vw,54px)}.title h1 span{font-size:11px}.title p{font-size:11px}
   .machine{padding:5px;justify-self:center;max-width:min(680px,calc((100svh - 116px)*1.31579))}
   .machine-header{padding:2px 3px 5px}.controls{grid-template-columns:minmax(0,1fr) auto;padding:5px 2px 0;gap:5px}
@@ -85,7 +82,6 @@ button,.settings summary{border-radius:var(--kp-radius-control)}
 #preview{background:linear-gradient(135deg,var(--kp-champagne),var(--kp-gilt));color:var(--kp-obsidian)}
 #preview:not(:disabled):active{background:var(--kp-gilt)}
 .controls small{font-size:10px}
-@media(min-width:1050px) and (min-height:550px){.title p:last-child{margin-inline:0}}
 @media(max-width:600px){.title p:last-child{max-width:29ch}.machine{border-radius:10px}}
 @media(orientation:landscape) and (max-height:540px){.title p:last-child{margin-inline:0}.utility-bar{gap:5px}.settings summary,.utility-bar .secondary{min-height:44px;padding:8px}}
 
@@ -96,7 +92,6 @@ button,.settings summary{border-radius:var(--kp-radius-control)}
 header,footer,.machine-header,.loader-kicker,.controls small{font-family:var(--kp-meta-font);font-weight:500}
 .loader-mark{display:block;width:clamp(30px,8vw,64px);height:auto;margin:0 auto 6px}
 .loader h2{font-weight:650;letter-spacing:-.025em}
-@media(min-width:1050px) and (min-height:550px){.brand-wordmark{margin-inline:0}.title .brand-lockup span{margin-inline:0;padding-left:2.2%}}
 @media(max-width:600px){.brand-wordmark{width:min(90%,350px)}}
 @media(orientation:landscape) and (max-height:540px){.brand-wordmark{width:100%;margin-inline:0}.title .brand-lockup span{font-size:9px;letter-spacing:.2em;margin:5px 0 0;padding-left:2.2%}.loader-mark{width:28px;margin-bottom:2px}}
 
@@ -109,23 +104,11 @@ header,footer,.machine-header,.loader-kicker,.controls small{font-family:var(--k
 @media(orientation:landscape) and (max-height:540px){.environment img{object-position:70% center}.environment::after{background:linear-gradient(90deg,#100d0ed9,#100d0e60 55%,#100d0e42)}}
 @media(forced-colors:active){.environment{display:none}}
 
-/* Character study: independent editorial layer, never covers the reels or controls. */
-.character-study{margin:8px 0 0;min-width:0;width:min(100%,260px);display:flex;flex-direction:column;align-items:center;gap:9px}
-.character-study img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;object-position:center bottom}
-.character-study figcaption{font:600 12px/1.5 var(--kp-meta-font);letter-spacing:.18em;text-transform:uppercase;color:var(--kp-champagne);text-align:center}
-@media(min-width:1050px) and (min-height:550px){
-  .experience{grid-template-areas:"title machine" "character machine";grid-template-rows:auto auto;row-gap:12px}
-  .title{grid-area:title;align-self:end}
-  .machine{grid-area:machine;align-self:center}
-  .character-study{grid-area:character;align-self:start;justify-self:start;width:100%;max-width:350px;margin:0}
-  .character-study img{height:clamp(165px,32svh,340px);max-height:none}
-}
+/* Portraits are independent semantic grid items; no overlays or hit targets.
+   Base layout retains a two-up character row below the controls. */
+.character-study{margin:0;min-width:0;width:100%;max-width:255px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.mastermind{grid-area:mastermind;justify-self:end}
+.architect{grid-area:architect;justify-self:start}
+.character-study img{display:block;width:100%;height:clamp(120px,36vw,260px);object-fit:contain;object-position:center bottom}
+.character-study figcaption{font:600 clamp(9px,2.5vw,12px)/1.5 var(--kp-meta-font);letter-spacing:.08em;text-transform:uppercase;color:var(--kp-champagne);text-align:center;overflow-wrap:anywhere}
 @media(orientation:landscape) and (max-height:540px){.character-study{display:none}}
-
-/* Two character studies share the editorial column; no overlay or extra canvas. */
-.character-gallery{width:min(100%,520px);min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
-.character-gallery .character-study{width:100%;margin:0;max-width:none}
-.character-gallery img{height:clamp(120px,36vw,260px);max-height:none}
-.character-gallery figcaption{font-size:clamp(9px,2.5vw,12px);letter-spacing:.08em}
-@media(min-width:1050px) and (min-height:550px){.character-gallery{grid-area:character;align-self:start;justify-self:start}.character-gallery .character-study{grid-area:auto}.character-gallery img{height:clamp(130px,27svh,300px)}}
-@media(orientation:landscape) and (max-height:540px){.character-gallery{display:none}}

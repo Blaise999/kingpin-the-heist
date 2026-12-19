@@ -46,9 +46,14 @@ Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfir
 - v0.3.4: original art-directed Mastermind portrait, alpha WebP and responsive editorial preview; three structural tests. CI passed (50511794996); animation rigging and browser QA pending.
 - v0.3.5: The Architect editable vector character concept and responsive two-character gallery; three new structural tests; CI passed (50512586999). Raster style matching, rigging and visual QA pending.
 - v0.3.6: authored CSS machined hardware, recessed bezel, instrument deck, control states, status indicator and simplified hierarchy. CI passed (50515339392); visual QA pending.
-- v0.3.7: sized the eleven shared SVG textures to their display footprint, preserved all vector paths and viewBoxes, added five automated asset-budget tests. CI and visual/device performance verification pending.
+- v0.3.7: sized the eleven shared SVG textures to their display footprint, preserved all vector paths and viewBoxes, added five automated asset-budget tests. CI passed (50515996456); visual/device performance verification pending.
 - Phase 3 implementation complete; visual and runtime validation remain open. Next: v0.4.0 desktop layout refinement.
 
 - Security remediation checkpoint: restore v0.3.3 safe startup path before v0.3.4 character work. CI and account/device review pending.
 
 - Security remediation CI passed (50497983455); dependency lockfile recovered and committed. Locked CI passed (50498139046); account/device review and browser QA still required before release.
+
+
+## Phase 4 checkpoint
+- v0.4.0: cinematic desktop stage with a centered cabinet and independent flanking portraits on wide displays, compact editorial grid on smaller desktops, height-aware width and preserved mobile/fullscreen flow. Five new structural tests; CI and visual/device QA pending.
+- v0.4.1: next — portrait phone layout and safe-area refinement.

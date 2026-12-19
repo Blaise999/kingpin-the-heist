@@ -1,0 +1,65 @@
+/* v0.4.0 — A single cinematic stage. The cabinet is the central object.
+   The two character figures occupy independent grid cells, never the canvas. */
+@media(min-width:1050px) and (min-height:550px){
+  .experience{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,3.6fr);
+    grid-template-areas:"title title machine" "mastermind architect machine";
+    grid-template-rows:auto auto;
+    column-gap:clamp(14px,1.8vw,24px);
+    row-gap:18px;
+    align-items:center;
+    justify-items:stretch;
+    padding:14px 0;
+  }
+  .title{align-self:end;text-align:left}
+  .title .brand-lockup{margin:0}
+  .brand-wordmark{max-width:410px;margin-inline:0}
+  .title .brand-lockup span{margin-inline:0;padding-left:2.2%}
+  .machine{
+    align-self:center;justify-self:center;
+    max-width:min(760px,max(350px,calc((100svh - 245px)*1.31579)));
+  }
+  .character-study{
+    justify-self:center;align-self:start;width:100%;max-width:255px;
+    gap:12px;padding:0 0 12px;border-bottom:1px solid var(--kp-rule);
+    background:linear-gradient(0deg,#241a1c8c,transparent 48%);
+  }
+  .character-study img{height:clamp(135px,27svh,300px)}
+  .character-study figcaption{font-size:11px;letter-spacing:.09em;max-width:100%}
+}
+
+/* The wide stage swaps to a symmetrical silhouette: portraits frame the
+   vault, the single existing wordmark sits above it, and the machine width
+   remains height-aware. Open settings can grow the page naturally. */
+@media(min-width:1280px) and (min-height:700px){
+  .shell{max-width:1560px}
+  .experience{
+    --kp-stage-width:clamp(480px,calc((100svh - 320px)*1.31579),760px);
+    grid-template-columns:minmax(0,240px) minmax(0,var(--kp-stage-width)) minmax(0,240px);
+    grid-template-areas:". title ." "mastermind machine architect";
+    grid-template-rows:auto auto;
+    justify-content:center;
+    align-items:end;
+    column-gap:clamp(20px,2.2vw,36px);
+    row-gap:16px;
+    padding:12px 0;
+  }
+  .title{text-align:center;align-self:end;justify-self:center;width:min(100%,310px)}
+  .brand-wordmark{margin-inline:auto}
+  .title .brand-lockup span{margin:6px auto 0;padding-left:0;font-size:12px}
+  .machine{width:100%;max-width:760px;align-self:start;justify-self:center}
+  .character-study{align-self:end;max-width:240px;margin:0 0 18px}
+  .character-study img{height:clamp(210px,40svh,360px)}
+  .character-study figcaption{font-size:12px}
+  .environment img{object-position:50% center}
+  .environment::after{
+    background:
+      radial-gradient(ellipse at 50% 42%,#100d0e20 0%,#100d0e76 56%,#100d0edb 100%),
+      linear-gradient(0deg,#100d0ee8 0%,transparent 42%,#100d0e8a 100%);
+  }
+  footer{width:100%;max-width:1360px;margin-inline:auto}
+}
+@media(forced-colors:active){
+  .character-study{background:none;border-color:CanvasText}
+  .character-study figcaption{color:CanvasText}
+}
