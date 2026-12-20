@@ -23,10 +23,6 @@
   border-bottom:1px solid var(--kp-stage-rim);
   padding-bottom:10px;
 }
-.character-study img{
-  /* Keep original alpha and silhouette; no filters or additional textures. */
-  object-position:center bottom;
-}
 .character-study figcaption{
   padding-inline:6px;
   max-width:100%;

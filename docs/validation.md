@@ -160,3 +160,6 @@ CI 50578441242 passed startup integrity, install and typecheck but failed three 
 ## v0.4.5 Stage integration
 - Corrective v0.4.4 CI 50578672587 passed. Added four tests for stage state binding, cleanup, missing host and local static styling. New CI pending.
 - Verify portrait/cabinet lighting alignment against existing environment art on desktop and portrait, preview/retry states, forced colors and short landscape. No new assets or renderer changes. Visual/device QA and owner security review remain outstanding; no deployment.
+
+### v0.4.5 regression repair
+CI 50578767603 passed startup integrity, install and typecheck but the stage stylesheet assertion matched the redundant object-position declaration. Removed the redundant declaration (base stylesheet already supplies the same value), preserving the existing test and rendering. Revalidation pending.
