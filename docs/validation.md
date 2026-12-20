@@ -156,3 +156,7 @@ Unexpected executable additions were observed at the branch head and the corresp
 
 ### v0.4.4 regression repair
 CI 50578441242 passed startup integrity, install and typecheck but failed three legacy assertions expecting the old Settings label (137 passed, 3 failed). Updated the assertions to verify the new exact native disclosure label, and made the release consistency test version-independent. No runtime changes. Revalidation pending.
+
+## v0.4.5 Stage integration
+- Corrective v0.4.4 CI 50578672587 passed. Added four tests for stage state binding, cleanup, missing host and local static styling. New CI pending.
+- Verify portrait/cabinet lighting alignment against existing environment art on desktop and portrait, preview/retry states, forced colors and short landscape. No new assets or renderer changes. Visual/device QA and owner security review remain outstanding; no deployment.

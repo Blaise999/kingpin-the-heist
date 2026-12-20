@@ -71,3 +71,6 @@ Use the existing seal, a restrained burgundy light pool and a short opacity reve
 
 ## Settings — v0.4.4
 An in-flow instrument panel with separate display and audio fieldsets, restrained brass rules and a vault dossier. Keep native disclosure and checkboxes, 48px setting rows and reset target, no modal or remote assets. The dossier distinguishes the existing preview from planned playable puzzles.
+
+## Shared stage lighting — v0.4.5
+Cabinet and character bases share a restrained brass light pool, keyed to the actual renderer lifecycle. Wide-stage portraits receive inward-facing light pools; the original background, silhouettes, and responsive placement remain unchanged. Lighting is static per state, not an animation, and disappears in forced colors. No extra assets or GPU scene. Visual matching remains subject to browser review.

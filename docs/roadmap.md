@@ -74,4 +74,6 @@ Preserve the original 62 milestones and add six after v0.4.6, before animation e
 
 The proposed core loop is to solve a visible vault-code puzzle using the existing 5 × 4 symbol board. Success depends on player choices rather than random outcomes. No stakes, payout tables, cash balances, or chance-based rewards. Final rules and challenge difficulty remain to be designed. No deployment until the existing release gates, security review and device QA are satisfied.
 
-- v0.4.4: native settings and information dossier, separated display/audio preferences, responsive instrument-panel styling and five structural tests; CI pending. Next: v0.4.5 character/environment integration.
+- v0.4.4: native settings and information dossier, separated display/audio preferences, responsive instrument-panel styling and five structural tests; corrected legacy label assertions and CI passed (50578672587).
+
+- v0.4.5: shared lifecycle-driven cabinet and portrait lighting, inward-facing wide-stage light pools, forced-colors fallback and four tests; CI pending. Next: v0.4.6 UI polish and accessibility.

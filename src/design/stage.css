@@ -1,0 +1,44 @@
+/* v0.4.5 — Shared practical lighting, without another renderer or asset. */
+.experience{
+  --kp-stage-light:#b8965c24;
+  --kp-stage-shadow:#100d0e;
+  --kp-stage-rim:var(--kp-edge);
+}
+.experience[data-stage-phase="ready"]{
+  --kp-stage-light:#e2c69432;
+  --kp-stage-rim:var(--kp-gilt);
+}
+.experience[data-stage-phase="previewing"]{
+  --kp-stage-light:#e2c69440;
+  --kp-stage-rim:var(--kp-champagne);
+}
+.experience[data-stage-phase="failed"],.experience[data-stage-phase="disposed"]{
+  --kp-stage-light:#3b172522;
+  --kp-stage-rim:var(--kp-rule);
+}
+.character-study{
+  background:
+    radial-gradient(ellipse at 50% 75%,var(--kp-stage-light),transparent 70%),
+    linear-gradient(0deg,#241a1c9c,transparent 55%);
+  border-bottom:1px solid var(--kp-stage-rim);
+  padding-bottom:10px;
+}
+.character-study img{
+  /* Keep original alpha and silhouette; no filters or additional textures. */
+  object-position:center bottom;
+}
+.character-study figcaption{
+  padding-inline:6px;
+  max-width:100%;
+}
+.machine{
+  box-shadow:0 22px 70px #0008,0 0 32px var(--kp-stage-light),inset 0 1px 0 #ffffff0a;
+}
+@media(min-width:1280px) and (min-height:700px){
+  .mastermind{background:radial-gradient(ellipse at 75% 70%,var(--kp-stage-light),transparent 70%),linear-gradient(0deg,#241a1c9c,transparent 55%)}
+  .architect{background:radial-gradient(ellipse at 25% 70%,var(--kp-stage-light),transparent 70%),linear-gradient(0deg,#241a1c9c,transparent 55%)}
+}
+@media(forced-colors:active){
+  .character-study,.mastermind,.architect{background:none;border-color:CanvasText}
+  .machine{box-shadow:none}
+}

@@ -5,6 +5,8 @@ import './design/portrait.css';
 import './design/landscape.css';
 import './design/intro.css';
 import './design/settings.css';
+import './design/stage.css';
+import { bindStage } from './ui/stage';
 import { AppState } from './core/AppState';
 import { ViewportController } from './core/ViewportController';
 import { Engine } from './core/Engine';
@@ -94,11 +96,13 @@ const unbindSettings=bindSettings(preferences,()=>{
   document.documentElement.dataset.motion = reduced ? 'reduced' : 'full';
   if(reduced)scene?.finishWithoutMotion();
 });
+const unbindStage = bindStage(state, document.querySelector<HTMLElement>('.experience'));
 const unbindLoading = bindLoading(state, () => { void boot(); });
 function dispose(): void {
   if (!state.dispatch({ type: 'dispose' })) return;
   unbindControls();
   unbindLoading();
+  unbindStage();
   unbindSettings();
   releaseResources();
   window.removeEventListener('pagehide', onPageHide);
