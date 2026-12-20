@@ -1,0 +1,29 @@
+/* v0.4.4 — Native disclosure, instrument-panel treatment. */
+.settings[open]{flex-basis:100%}
+.settings-panel{
+  display:grid;gap:10px;min-width:0;margin-top:6px;padding:10px;
+  border:1px solid var(--kp-edge);border-radius:6px;
+  background:linear-gradient(145deg,var(--kp-raised),var(--kp-canvas));
+}
+.settings-panel fieldset{min-width:0;padding:8px 10px 10px;border-color:var(--kp-rule)}
+.settings-panel legend{letter-spacing:.06em;font-weight:600}
+.settings-panel .setting-row{min-height:48px;line-height:1.4;overflow-wrap:anywhere}
+.settings-panel .setting-note{margin:2px 0 0;overflow-wrap:anywhere}
+.settings-panel input:disabled{cursor:not-allowed}
+.game-information{min-width:0;padding:10px;border:1px solid var(--kp-rule);border-radius:4px}
+.game-information h2{margin:0 0 6px;color:var(--kp-champagne);font-size:15px}
+.game-information p,.game-information dl{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.game-information p{margin:6px 0;color:var(--kp-notice)}
+.game-information dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 10px;margin:10px 0}
+.game-information dt{color:var(--kp-muted)}
+.game-information dd{margin:0;color:var(--kp-ivory)}
+#reset-settings{min-height:48px;width:100%;white-space:normal}
+@media(orientation:landscape) and (max-height:540px){
+  .settings-panel{padding:6px;gap:6px}
+  .game-information dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .game-information dd{margin-bottom:6px}
+}
+@media(forced-colors:active){
+  .settings-panel,.game-information{background:Canvas;color:CanvasText;border-color:CanvasText}
+  .game-information h2,.game-information p,.game-information dt,.game-information dd{color:CanvasText}
+}

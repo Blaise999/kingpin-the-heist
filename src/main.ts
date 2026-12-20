@@ -4,6 +4,7 @@ import './design/composition.css';
 import './design/portrait.css';
 import './design/landscape.css';
 import './design/intro.css';
+import './design/settings.css';
 import { AppState } from './core/AppState';
 import { ViewportController } from './core/ViewportController';
 import { Engine } from './core/Engine';

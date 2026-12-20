@@ -14,11 +14,11 @@ export function bindSettings(preferences:PreferenceStore,onMotionChange:()=>void
   const p=preferences.snapshot;
   reduce.checked=effectiveReducedMotion(p,system.matches);
   reduce.disabled=system.matches;
-  note.textContent=system.matches?'Reduced motion is enabled by your device.':'Reduce motion to display each chapter without scrolling animation.';
+  note.textContent=system.matches?'Reduced motion is enabled by your device.':'Reduce motion to skip reel scrolling and entrance animations.';
   onMotionChange();
  };
  const off=preferences.subscribe(p=>{mute.checked=p.muted;syncMotion();});
- const report=(saved:boolean)=>{notice.textContent=saved?'Preferences saved.':'Preferences applied for this session only.';};
+ const report=(saved:boolean)=>{notice.textContent=saved?'Preferences saved on this device.':'Preferences applied for this session only.';};
  const changeMotion=()=>report(preferences.update({reduceMotion:reduce.checked}));
  const changeMute=()=>report(preferences.update({muted:mute.checked}));
  const resetAll=()=>report(preferences.reset());

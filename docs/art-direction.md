@@ -68,3 +68,6 @@ Short landscape places the original compact wordmark above a two-column cabinet:
 
 ## Intro — v0.4.3
 Use the existing seal, a restrained burgundy light pool and a short opacity reveal of the actual rendered vault. No extra splash screen, timer, looping effect or asset download. Keep native progress and retry visible; disable motion according to system and app preferences.
+
+## Settings — v0.4.4
+An in-flow instrument panel with separate display and audio fieldsets, restrained brass rules and a vault dossier. Keep native disclosure and checkboxes, 48px setting rows and reset target, no modal or remote assets. The dossier distinguishes the existing preview from planned playable puzzles.

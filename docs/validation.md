@@ -149,3 +149,7 @@ Unexpected executable additions were observed at the branch head and the corresp
 ## v0.4.3 Intro and roadmap revision
 - v0.4.2 CI 50534125765 passed. Corrected package and lock metadata left at 0.4.1. Intro uses finite CSS animations with no fake progress or readiness delay; the same reveal state is retained during preview. System and app reduced-motion settings disable animation. New CI pending.
 - Verify slow and instant loads, failed initialization and retry, changing reduced motion during loading/reveal, repeated previews, fullscreen and rotation. Browser/device visual checks and account security review remain open. No deployment.
+
+## v0.4.4 Settings and information
+- v0.4.3 CI 50578191536 passed. Preserved preference schema and native disclosure/fullscreen behavior; grouped controls with accessible descriptions and truthful current-mode information. Five new structural tests. New CI pending.
+- Check keyboard focus, disclosure, system motion override, preference reset and storage failures, 320px portrait, short landscape, forced colors and fullscreen scrolling on real devices. Audio is not implemented; the mute preference is stored only. Security review and visual QA remain open. No deployment.
