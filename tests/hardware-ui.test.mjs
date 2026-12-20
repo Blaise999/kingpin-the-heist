@@ -29,7 +29,7 @@ test('native preview and status semantics remain and visual state is supplementa
  assert.match(html,/<button id="preview" disabled>Preview reels<\/button>/);
  assert.match(html,/<p id="status" role="status" data-phase="idle">INITIALIZING<\/p>/);
  assert.match(html,/<progress id="asset-progress" max="100" value="0" aria-label="Asset loading progress"><\/progress>/);
- assert.match(html,/<details id="settings" class="settings"><summary>Settings<\/summary>/);
+ assert.match(html,/<details id="settings" class="settings"><summary>Settings &amp; information<\/summary>/);
  for(const phase of ['ready','previewing','loading','failed','disposed'])assert.ok(css.includes('#status[data-phase="'+phase+'"]::before'));
  assert.match(read('src/style.css'),/button:focus-visible\{outline:2px solid var\(--kp-focus\)/);
 });

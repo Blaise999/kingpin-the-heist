@@ -35,7 +35,7 @@ test('thumb-friendly primary action and full-width mobile utility access preserv
  assert.match(css,/\.setting-row\{min-height:48px/);
  assert.match(css,/\.utility-bar>button\[hidden\]\+\.settings,\.settings\[open\]\{grid-column:1\/-1\}/);
  assert.match(html,/<button id="preview" disabled>Preview reels<\/button>/);
- assert.match(html,/<details id="settings" class="settings"><summary>Settings<\/summary>/);
+ assert.match(html,/<details id="settings" class="settings"><summary>Settings &amp; information<\/summary>/);
 });
 test('loading and retry remain scrollable and keep tall content from centering offscreen',()=>{
  assert.match(css,/\.loader\{[^}]*display:flex;[^}]*justify-content:flex-start;[^}]*overflow:auto/);

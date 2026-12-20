@@ -34,7 +34,7 @@ test('wordmark stays unique and control/portrait reading order is preserved',()=
  assert.ok(html.indexOf('id="preview"')<html.indexOf('class="character-study mastermind"'));
  assert.ok(html.indexOf('id="settings"')<html.indexOf('class="character-study architect"'));
  assert.equal((html.match(/<figure class="character-study /g)||[]).length,2);
- assert.match(html,/<details id="settings" class="settings"><summary>Settings<\/summary>/);
+ assert.match(html,/<details id="settings" class="settings"><summary>Settings &amp; information<\/summary>/);
 });
 test('mobile and short landscape keep their existing reading flow; forced colors remove the portrait shading',()=>{
  assert.match(shell,/grid-template-areas:"title title" "machine machine" "mastermind architect"/);

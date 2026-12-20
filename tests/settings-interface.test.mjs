@@ -30,7 +30,7 @@ test('stylesheet is loaded last and release metadata matches',()=>{
  const main=read('src/main.ts');
  assert.ok(main.indexOf("import './design/settings.css';")>main.indexOf("import './design/intro.css';"));
  const pkg=JSON.parse(read('package.json')),lock=JSON.parse(read('package-lock.json'));
- assert.equal(pkg.version,'0.4.4');
+ assert.match(pkg.version,/^\d+\.\d+\.\d+$/);
  assert.equal(lock.packages[''].version,pkg.version);
  assert.ok(html.includes('BUILD '+pkg.version));
 });

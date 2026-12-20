@@ -153,3 +153,6 @@ Unexpected executable additions were observed at the branch head and the corresp
 ## v0.4.4 Settings and information
 - v0.4.3 CI 50578191536 passed. Preserved preference schema and native disclosure/fullscreen behavior; grouped controls with accessible descriptions and truthful current-mode information. Five new structural tests. New CI pending.
 - Check keyboard focus, disclosure, system motion override, preference reset and storage failures, 320px portrait, short landscape, forced colors and fullscreen scrolling on real devices. Audio is not implemented; the mute preference is stored only. Security review and visual QA remain open. No deployment.
+
+### v0.4.4 regression repair
+CI 50578441242 passed startup integrity, install and typecheck but failed three legacy assertions expecting the old Settings label (137 passed, 3 failed). Updated the assertions to verify the new exact native disclosure label, and made the release consistency test version-independent. No runtime changes. Revalidation pending.
