@@ -3,6 +3,7 @@ import './design/hardware.css';
 import './design/composition.css';
 import './design/portrait.css';
 import './design/landscape.css';
+import './design/intro.css';
 import { AppState } from './core/AppState';
 import { ViewportController } from './core/ViewportController';
 import { Engine } from './core/Engine';
@@ -87,7 +88,11 @@ async function preview(): Promise<void> {
 }
 
 const unbindControls = bindControls(state, () => { void preview(); });
-const unbindSettings=bindSettings(preferences,()=>{if(reducedMotion())scene?.finishWithoutMotion();});
+const unbindSettings=bindSettings(preferences,()=>{
+  const reduced = reducedMotion();
+  document.documentElement.dataset.motion = reduced ? 'reduced' : 'full';
+  if(reduced)scene?.finishWithoutMotion();
+});
 const unbindLoading = bindLoading(state, () => { void boot(); });
 function dispose(): void {
   if (!state.dispatch({ type: 'dispose' })) return;

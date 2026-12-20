@@ -23,7 +23,7 @@ No production deployment until v1.0.0.
 - v0.1.5: centralized lifecycle state, subscriber-driven controls/loading, retry and transition tests implemented; CI passed on restored baseline (49074552046); runtime verification pending.
 - Phase 1 implementation complete; validation debt remains. Next: v0.2.0 reel visual component refinement.
 
-The project is a non-monetary visual demonstration with authored preview sequences and no wagering, deposits, prizes or real-money integration.
+The current build is a non-monetary visual demonstration. The revised release target is a playable, skill-based heist puzzle with authored challenges, player decisions, objectives and non-redeemable progress. No wagering, deposits, prizes or real-money integration.
 
 ## Security checkpoint
 Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfirmed; no deployment. Feature development resumes on the verified source baseline only.
@@ -57,5 +57,19 @@ Restored v0.1.5 baseline passed CI. Owner-side security review is still unconfir
 ## Phase 4 checkpoint
 - v0.4.0: cinematic desktop stage with a centered cabinet and independent flanking portraits on wide displays, compact editorial grid on smaller desktops, height-aware width and preserved mobile/fullscreen flow. Five new structural tests; CI passed (50516485508), visual/device QA pending.
 - v0.4.1: dedicated portrait layout for up to 767 CSS pixels, 56px primary target, four-edge safe-area spacing, resilient loading/settings/fullscreen overflow and 320–360px trim. Six new structural tests; CI passed (50516935934); physical-device QA pending.
-- v0.4.2: compact landscape cabinet with side-by-side canvas and native controls, safe-area fullscreen, narrow-window fallback and six structural tests; CI and device QA pending.
-- v0.4.3: next — animated intro/loading.
+- v0.4.2: compact landscape cabinet with side-by-side canvas and native controls, safe-area fullscreen, narrow-window fallback and six structural tests; CI passed (50534125765); device QA pending.
+- v0.4.3: finite seal entrance and vault reveal tied to actual loading state, with reduced-motion support; CI pending.
+
+## Playable game expansion (approved direction, proposed milestone breakdown)
+Preserve the original 62 milestones and add six after v0.4.6, before animation engineering. Revised total: 68. The current preview remains a development tool until the puzzle is integrated.
+
+| Version | Deliverable |
+| --- | --- |
+| 0.4.7 | Define authored vault puzzles, explicit rules, objectives and accessible instructions |
+| 0.4.8 | Pure deterministic puzzle state, validated player moves, undo and reset |
+| 0.4.9 | Connect player-selected symbols and keyboard/touch input to the grid |
+| 0.4.10 | Objective completion, fixed challenge progression and clear feedback |
+| 0.4.11 | Local progress save, replay and reset, with no purchases or redeemable value |
+| 0.4.12 | Gameplay integration, accessibility and end-to-end puzzle acceptance tests |
+
+The proposed core loop is to solve a visible vault-code puzzle using the existing 5 × 4 symbol board. Success depends on player choices rather than random outcomes. No stakes, payout tables, cash balances, or chance-based rewards. Final rules and challenge difficulty remain to be designed. No deployment until the existing release gates, security review and device QA are satisfied.

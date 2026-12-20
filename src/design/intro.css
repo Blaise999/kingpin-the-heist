@@ -1,0 +1,26 @@
+/* A single finite entrance per boot; no artificial loading delay. */
+.loader{
+  background:radial-gradient(ellipse at 50% 20%,#3b17254d,transparent 65%),var(--kp-canvas);
+}
+.loader-inner{position:relative}
+.loader progress{border-radius:2px;overflow:hidden}
+:root[data-motion="full"] .loader[data-phase="initializing"] .loader-mark{
+  animation:kp-seal-arrival 420ms ease-out both;
+}
+:root[data-motion="full"] .viewport-wrap[data-intro="revealed"] #viewport{
+  animation:kp-vault-reveal 360ms ease-out both;
+}
+@keyframes kp-seal-arrival{
+  from{opacity:.45;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes kp-vault-reveal{
+  from{opacity:.55}
+  to{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .loader .loader-mark,.viewport-wrap #viewport{animation:none!important}
+}
+@media(forced-colors:active){
+  .loader{background:Canvas;color:CanvasText}
+}

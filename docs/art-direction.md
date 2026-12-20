@@ -65,3 +65,6 @@ The vault becomes the focal object in portrait layouts up to 767 CSS pixels. The
 
 ## Compact landscape — v0.4.2
 Short landscape places the original compact wordmark above a two-column cabinet: the intact 5 × 4 viewport on the left, native preview and utilities on the right. At 520 CSS pixels or less the cabinet stacks instead. The same layout applies in fullscreen, with safe-area spacing and normal scroll for expanded settings or large text. Existing character omission in short landscape and the renderer resize lifecycle are unchanged. Device visual review remains required.
+
+## Intro — v0.4.3
+Use the existing seal, a restrained burgundy light pool and a short opacity reveal of the actual rendered vault. No extra splash screen, timer, looping effect or asset download. Keep native progress and retry visible; disable motion according to system and app preferences.

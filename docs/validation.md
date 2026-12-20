@@ -145,3 +145,7 @@ Unexpected executable additions were observed at the branch head and the corresp
 ## v0.4.2 Landscape composition
 - v0.4.1 CI 50516935934 passed. Six new structural tests cover scoped layout, control separation, safe areas, narrow-window fallback, scroll and existing resize lifecycle. New CI pending.
 - Verify 568×320, 667×375, 844×390, 932×430 and narrow landscape windows on devices. Rotate during loading and preview, open settings, retry errors, enter/exit fullscreen, check canvas aspect ratio and touch targets. No actual browser/device test performed; owner security review remains open. No deployment.
+
+## v0.4.3 Intro and roadmap revision
+- v0.4.2 CI 50534125765 passed. Corrected package and lock metadata left at 0.4.1. Intro uses finite CSS animations with no fake progress or readiness delay; the same reveal state is retained during preview. System and app reduced-motion settings disable animation. New CI pending.
+- Verify slow and instant loads, failed initialization and retry, changing reduced motion during loading/reveal, repeated previews, fullscreen and rotation. Browser/device visual checks and account security review remain open. No deployment.
